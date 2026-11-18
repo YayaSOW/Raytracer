@@ -1,0 +1,22 @@
+#ifndef SPHERE_H
+#define SPHERE_H
+
+#include "math/vector.h"
+#include "ray/ray.h"
+
+class Sphere {
+private:
+    Vector _center;
+    double _radius;
+
+public:
+    Sphere(const Vector& center, double radius);
+
+    const Vector& center() const;
+    double radius() const;
+
+    // Est ce que ce rayon me touche
+    bool hit(Ray& ray);
+};
+
+#endif
