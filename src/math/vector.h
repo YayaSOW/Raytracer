@@ -1,7 +1,8 @@
 #ifndef VECTOR_H
 #define VECTOR_H
 
-class Vector {
+class Vector
+{
 private:
     double _x;
     double _y;
@@ -14,8 +15,14 @@ public:
     double y() const;
     double z() const;
 
-    Vector operator+(const Vector& other) const;
-    Vector operator-(const Vector& other) const;
+    Vector operator+(const Vector &other) const;
+    Vector operator-(const Vector &other) const;
+
+    double dot(const Vector &other) const;
+    double length() const;
+    Vector normalised() const;
 };
+
+Vector operator*(double scalar, const Vector& vector);
 
 #endif
