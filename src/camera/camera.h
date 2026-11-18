@@ -2,6 +2,7 @@
 #define CAMERA_H
 
 #include "math/vector.h"
+#include "ray/ray.h"
 
 class Camera {
 private:
@@ -12,6 +13,7 @@ public:
 
     const Vector& position() const;
     Vector direction() const;
+    Ray rayThroughCenter() const;
 };
 
 #endif

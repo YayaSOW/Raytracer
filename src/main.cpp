@@ -7,36 +7,29 @@
 #include <iostream>
 
 int main() {
-    constexpr unsigned int width = 800;
-    constexpr unsigned int height = 600;
-    constexpr double viewHeight = 2.4;
-    constexpr double viewWidth = viewHeight * width / height;
+    std::cout << "Hello, Raytracer!\n";
 
-    Image image(width, height);
-    Camera camera(Vector(0.0, 0.0, -1.0));
-    Sphere sphere(Vector(0.0, 0.0, 9.0), 5.0);
-    const Colour red(1.0, 0.0, 0.0);
-    const double forwardDirection = camera.direction().z();
+    Camera camera(Vector(0, 0, -1));
+    Ray ray = camera.rayThroughCenter();
 
-    // Les pixels sont convertis en points du plan de vue, en inversant Y pour
-    // faire correspondre la première ligne de l'image au haut de la scène.
-    for (unsigned int y = 0; y < height; ++y) {
-        for (unsigned int x = 0; x < width; ++x) {
-            const double viewX =
-                ((x + 0.5) / width - 0.5) * viewWidth;
-            const double viewY =
-                (0.5 - (y + 0.5) / height) * viewHeight;
-            const Ray ray(camera.position(),
-                          Vector(viewX, viewY, forwardDirection));
+    // Sphere, centre et rayon
+    Sphere sphere(Vector(0, 0, 9), 5);
 
-            if (sphere.hit(ray)) {
-                image.setPixel(x, y, red);
-            }
-        }
+
+    Colour colour(0, 0, 0);
+    bool hit = sphere.hit(ray);
+    if (hit) {
+       colour = Colour(1, 0, 0);
     }
 
-    PngSaver saver;
-    saver.save(image, "sphere.png");
+    std::cout << "Colour: (" << colour.r() << ", " << colour.g() << ", " << colour.b() << ")\n"; 
+
+
+    Image image(256, 256);
+    image.setPixel(128, 128, colour);
+
+    PngSaver saver = PngSaver();
+    saver.save(image, "output.png");
 
     return 0;
 }
