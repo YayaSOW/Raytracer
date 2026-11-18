@@ -16,7 +16,7 @@ public:
     double radius() const;
 
     // Est ce que ce rayon me touche
-    bool hit(Ray& ray);
+    bool hit(const Ray& ray) const;
 };
 
 #endif

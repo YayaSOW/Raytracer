@@ -9,12 +9,12 @@ const Vector& Sphere::center() const { return _center; }
 
 double Sphere::radius() const { return _radius; }
 
-bool Sphere::hit(Ray& ray) {
+bool Sphere::hit(const Ray& ray) const {
     Vector D = ray.direction();
     Vector O = ray.origin();
     Vector C = _center;
 
-    Vector L = C - O;
+    Vector L = O - C;
     double a = D.dot(D);
     double b = 2 * D.dot(L);
     double c = L.dot(L) - _radius * _radius;
