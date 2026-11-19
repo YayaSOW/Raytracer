@@ -32,6 +32,14 @@ See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for community standards.
 
 Our architecture decisions live in `docs/adr/`. Read them before changing the build system, tooling, or test setup.
 
+## How we work
+
+- **TDD:** write a failing test first, then only enough code to make it pass.
+- Expected values come from the maths, not from running the code. If a test fails, ask before changing what it expects.
+- One small step at a time — only what was asked for, nothing extra.
+- Keep the C++ simple: no advanced features unless explicitly asked.
+- Don't build or run anything on the host; all commands run inside the dev container.
+
 ## Rules
 
 - Organize source files by concept under `src/<concept>/` and matching tests under `tests/<concept>/`.

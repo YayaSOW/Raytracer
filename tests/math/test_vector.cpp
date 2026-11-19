@@ -57,3 +57,11 @@ TEST_CASE("Vectors can be normalised", "[vector]") {
     REQUIRE(result.z() == Catch::Approx(0.0));
     REQUIRE(result.length() == Catch::Approx(1.0));
 }
+
+TEST_CASE("A (3, 4, 0) vector normalises to (3/5, 4/5, 0)", "[vector]") {
+    const Vector result = Vector(3.0, 4.0, 0.0).normalised();
+
+    REQUIRE(result.x() == Catch::Approx(3.0 / 5.0));
+    REQUIRE(result.y() == Catch::Approx(4.0 / 5.0));
+    REQUIRE(result.z() == Catch::Approx(0.0));
+}
