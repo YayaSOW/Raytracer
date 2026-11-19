@@ -13,7 +13,7 @@ int main() {
 
     Image image(width, height);
     Camera camera(Vector(0.0, 0.0, -1.0), viewWidth);
-    const auto redMaterial = std::make_shared<FlatShader>(Colour(0.0, 1.0, 0.0));
+    const auto redMaterial = std::make_shared<FlatShader>(Colour(0.0, 0.0, 1.0));
     Sphere sphere(Vector(0.0, 0.0, 9.0), 5.0, redMaterial);
     camera.render(sphere, image);
 

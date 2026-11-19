@@ -1,10 +1,12 @@
 #ifndef SPHERE_H
 #define SPHERE_H
 
+#include "geometry/hit_info.h"
 #include "math/vector.h"
 #include "material/material.h"
 #include "ray/ray.h"
 #include <memory>
+#include <optional>
 
 class Sphere {
 private:
@@ -20,7 +22,7 @@ public:
     const Material& material() const;
 
     // Est ce que ce rayon me touche
-    bool hit(const Ray& ray) const;
+    std::optional<HitInfo> hit(const Ray& ray) const;
 };
 
 #endif

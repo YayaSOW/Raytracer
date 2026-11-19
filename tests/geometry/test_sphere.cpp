@@ -15,7 +15,16 @@ TEST_CASE("Sphere at (0,0,9) radius 5: getters and ray hit", "[sphere]") {
     REQUIRE(sphere.radius() == Catch::Approx(5.0));
 
     Ray ray(Vector(0.0, 0.0, -1.0), Vector(0.0, 0.0, 1.0));
-    REQUIRE(sphere.hit(ray) == true);
+    const auto hit = sphere.hit(ray);
+
+    REQUIRE(hit.has_value());
+    REQUIRE(hit->point.x() == Catch::Approx(0.0));
+    REQUIRE(hit->point.y() == Catch::Approx(0.0));
+    REQUIRE(hit->point.z() == Catch::Approx(4.0));
+    REQUIRE(hit->normal.x() == Catch::Approx(0.0));
+    REQUIRE(hit->normal.y() == Catch::Approx(0.0));
+    REQUIRE(hit->normal.z() == Catch::Approx(-1.0));
+    REQUIRE(hit->material.get() == &sphere.material());
 }
 
 TEST_CASE("Sphere at (10,0,9) radius 5: getters and ray miss", "[sphere]") {
@@ -28,7 +37,7 @@ TEST_CASE("Sphere at (10,0,9) radius 5: getters and ray miss", "[sphere]") {
     REQUIRE(sphere.radius() == Catch::Approx(5.0));
 
     Ray ray(Vector(0.0, 0.0, -1.0), Vector(0.0, 0.0, 1.0));
-    REQUIRE(sphere.hit(ray) == false);
+    REQUIRE_FALSE(sphere.hit(ray).has_value());
 }
 
 TEST_CASE("Sphere at (0,0,-20) radius 5: getters and ray miss (behind ray)",
@@ -42,7 +51,7 @@ TEST_CASE("Sphere at (0,0,-20) radius 5: getters and ray miss (behind ray)",
     REQUIRE(sphere.radius() == Catch::Approx(5.0));
 
     Ray ray(Vector(0.0, 0.0, -1.0), Vector(0.0, 0.0, 1.0));
-    REQUIRE(sphere.hit(ray) == false);
+    REQUIRE_FALSE(sphere.hit(ray).has_value());
 }
 
 TEST_CASE("Sphere at (5,0,9) radius 5: getters and ray hit (edge)", "[sphere]") {
@@ -55,5 +64,35 @@ TEST_CASE("Sphere at (5,0,9) radius 5: getters and ray hit (edge)", "[sphere]") 
     REQUIRE(sphere.radius() == Catch::Approx(5.0));
 
     Ray ray(Vector(0.0, 0.0, -1.0), Vector(0.0, 0.0, 1.0));
-    REQUIRE(sphere.hit(ray) == true);
+    const auto hit = sphere.hit(ray);
+
+    REQUIRE(hit.has_value());
+    REQUIRE(hit->point.x() == Catch::Approx(0.0));
+    REQUIRE(hit->point.y() == Catch::Approx(0.0));
+    REQUIRE(hit->point.z() == Catch::Approx(9.0));
+    REQUIRE(hit->normal.x() == Catch::Approx(-1.0));
+    REQUIRE(hit->normal.y() == Catch::Approx(0.0));
+    REQUIRE(hit->normal.z() == Catch::Approx(0.0));
+}
+
+TEST_CASE("Sphere hit chooses the closest non-negative intersection", "[sphere]") {
+    Sphere sphere(Vector(0.0, 0.0, 9.0), 5.0,
+                  std::make_shared<FlatShader>(Colour(1.0, 0.0, 0.0)));
+    Ray ray(Vector(0.0, 0.0, 9.0), Vector(0.0, 0.0, 1.0));
+
+    const auto hit = sphere.hit(ray);
+
+    REQUIRE(hit.has_value());
+    REQUIRE(hit->point.x() == Catch::Approx(0.0));
+    REQUIRE(hit->point.y() == Catch::Approx(0.0));
+    REQUIRE(hit->point.z() == Catch::Approx(14.0));
+    REQUIRE(hit->normal.z() == Catch::Approx(1.0));
+}
+
+TEST_CASE("A ray with zero direction does not intersect a sphere", "[sphere]") {
+    Sphere sphere(Vector(0.0, 0.0, 9.0), 5.0,
+                  std::make_shared<FlatShader>(Colour(1.0, 0.0, 0.0)));
+    Ray ray(Vector(0.0, 0.0, 0.0), Vector(0.0, 0.0, 0.0));
+
+    REQUIRE_FALSE(sphere.hit(ray).has_value());
 }

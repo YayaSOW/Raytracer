@@ -13,6 +13,7 @@ public:
 
     const Vector& origin() const;
     const Vector& direction() const;
+    Vector at(double t) const;
 };
 
 #endif

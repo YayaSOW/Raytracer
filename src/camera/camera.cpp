@@ -1,5 +1,6 @@
 #include "camera.h"
 #include <cmath>
+#include <optional>
 #include <stdexcept>
 
 Camera::Camera(const Vector& position, double screenWidth)
@@ -46,8 +47,9 @@ void Camera::render(Sphere& sphere, Image& image) {
 }
 
 Colour Camera::trace(Ray& ray, Sphere& sphere) {
-    if (sphere.hit(ray)) {
-        return sphere.material().shade();
+    const std::optional<HitInfo> hitInfo = sphere.hit(ray);
+    if (hitInfo) {
+        return hitInfo->material->shade();
     }
 
     return Colour(0.0, 0.0, 0.0);

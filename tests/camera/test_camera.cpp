@@ -59,7 +59,7 @@ TEST_CASE("Pixel rays scale with screen width and image resolution", "[camera]")
     REQUIRE(ray.direction().z() == Catch::Approx(1.0));
 }
 
-TEST_CASE("Camera trace returns red for a hit and black for a miss", "[camera]") {
+TEST_CASE("Camera trace returns the sphere material colour for a hit", "[camera]") {
     Camera camera(Vector(0.0, 0.0, 0.0), 2.0);
     Sphere sphere(Vector(0.0, 0.0, 3.0), 1.0,
                   std::make_shared<FlatShader>(Colour(0.0, 1.0, 0.0)));
