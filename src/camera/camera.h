@@ -1,6 +1,9 @@
 #ifndef CAMERA_H
 #define CAMERA_H
 
+#include "colour/colour.h"
+#include "geometry/sphere.h"
+#include "image/image.h"
 #include "math/vector.h"
 #include "ray/ray.h"
 
@@ -16,6 +19,9 @@ public:
     Vector direction() const;
     Ray rayThroughCenter() const;
     Ray rayThroughPixel(int column, int row, int imageWidth, int imageHeight) const;
+
+    void render(Sphere& sphere, Image& image);
+    Colour trace(Ray& ray, Sphere& sphere);
 };
 
 #endif

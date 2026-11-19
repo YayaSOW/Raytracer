@@ -56,3 +56,35 @@ TEST_CASE("Pixel rays scale with screen width and image resolution", "[camera]")
     REQUIRE(ray.direction().y() == Catch::Approx(0.25));
     REQUIRE(ray.direction().z() == Catch::Approx(1.0));
 }
+
+TEST_CASE("Camera trace returns red for a hit and black for a miss", "[camera]") {
+    Camera camera(Vector(0.0, 0.0, 0.0), 2.0);
+    Sphere sphere(Vector(0.0, 0.0, 3.0), 1.0);
+    Ray hitRay(Vector(0.0, 0.0, 0.0), Vector(0.0, 0.0, 1.0));
+    Ray missRay(Vector(0.0, 0.0, 0.0), Vector(0.0, 1.0, 1.0));
+
+    const Colour hitColour = camera.trace(hitRay, sphere);
+    const Colour missColour = camera.trace(missRay, sphere);
+
+    REQUIRE(hitColour.r() == Catch::Approx(1.0));
+    REQUIRE(hitColour.g() == Catch::Approx(0.0));
+    REQUIRE(hitColour.b() == Catch::Approx(0.0));
+    REQUIRE(missColour.r() == Catch::Approx(0.0));
+    REQUIRE(missColour.g() == Catch::Approx(0.0));
+    REQUIRE(missColour.b() == Catch::Approx(0.0));
+}
+
+TEST_CASE("Camera render fills the image with traced pixel colours", "[camera]") {
+    Camera camera(Vector(0.0, 0.0, 0.0), 2.0);
+    Sphere sphere(Vector(0.0, 0.0, 3.0), 1.0);
+    Image image(3, 3);
+
+    camera.render(sphere, image);
+
+    REQUIRE(image.pixel(1, 1).r() == Catch::Approx(1.0));
+    REQUIRE(image.pixel(1, 1).g() == Catch::Approx(0.0));
+    REQUIRE(image.pixel(1, 1).b() == Catch::Approx(0.0));
+    REQUIRE(image.pixel(0, 0).r() == Catch::Approx(0.0));
+    REQUIRE(image.pixel(0, 0).g() == Catch::Approx(0.0));
+    REQUIRE(image.pixel(0, 0).b() == Catch::Approx(0.0));
+}

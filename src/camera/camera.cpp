@@ -31,3 +31,24 @@ Ray Camera::rayThroughPixel(int column, int row, int imageWidth, int imageHeight
 
     return Ray(_position, Vector(screenX, screenY, direction().z()));
 }
+
+void Camera::render(Sphere& sphere, Image& image) {
+    for (unsigned int row = 0; row < image.height(); ++row) {
+        for (unsigned int column = 0; column < image.width(); ++column) {
+            Ray ray = rayThroughPixel(
+                static_cast<int>(column),
+                static_cast<int>(row),
+                static_cast<int>(image.width()),
+                static_cast<int>(image.height()));
+            image.setPixel(column, row, trace(ray, sphere));
+        }
+    }
+}
+
+Colour Camera::trace(Ray& ray, Sphere& sphere) {
+    if (sphere.hit(ray)) {
+        return Colour(1.0, 0.0, 0.0);
+    }
+
+    return Colour(0.0, 0.0, 0.0);
+}
