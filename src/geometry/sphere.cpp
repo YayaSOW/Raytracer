@@ -1,5 +1,6 @@
 #include "sphere.h"
 #include "math/vector.h"
+#include <algorithm>
 #include <cmath>
 #include <stdexcept>
 #include <utility>
@@ -39,13 +40,15 @@ std::optional<HitInfo> Sphere::hit(const Ray& ray) const {
     const double t1 = (-b - root) / (2.0 * a);
     const double t2 = (-b + root) / (2.0 * a);
 
-    double t = t1;
-    if (t < 0.0) {
-        t = t2;
-    }
-    if (t < 0.0) {
+    const bool t1IsValid = t1 >= 0.0;
+    const bool t2IsValid = t2 >= 0.0;
+    if (!t1IsValid && !t2IsValid) {
         return std::nullopt;
     }
+
+    const double t = t1IsValid && t2IsValid
+                         ? std::min(t1, t2)
+                         : (t1IsValid ? t1 : t2);
 
     const Vector point = ray.at(t);
     const Vector normal = (point - _center).normalised();

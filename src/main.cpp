@@ -18,7 +18,7 @@ int main() {
     camera.render(sphere, image);
 
     PngSaver saver;
-    saver.save(image, "sphere.png");
+    saver.save(image, "image.png");
 
     return 0;
 }
