@@ -2,6 +2,8 @@
 #include "geometry/sphere.h"
 #include "image/image.h"
 #include "io/png_saver.h"
+#include "material/flat_shader.h"
+#include <memory>
 
 int main() {
     constexpr unsigned int width = 800;
@@ -11,7 +13,8 @@ int main() {
 
     Image image(width, height);
     Camera camera(Vector(0.0, 0.0, -1.0), viewWidth);
-    Sphere sphere(Vector(0.0, 0.0, 9.0), 5.0);
+    const auto redMaterial = std::make_shared<FlatShader>(Colour(0.0, 1.0, 0.0));
+    Sphere sphere(Vector(0.0, 0.0, 9.0), 5.0, redMaterial);
     camera.render(sphere, image);
 
     PngSaver saver;

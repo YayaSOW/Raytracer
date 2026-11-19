@@ -1,13 +1,21 @@
 #include "sphere.h"
 #include "math/vector.h"
 #include <cmath>
+#include <stdexcept>
+#include <utility>
 
-Sphere::Sphere(const Vector& center, double radius)
-    : _center(center), _radius(radius) {}
+Sphere::Sphere(const Vector& center, double radius, std::shared_ptr<const Material> material)
+    : _center(center), _radius(radius), _material(std::move(material)) {
+    if (!_material) {
+        throw std::invalid_argument("Sphere material must not be null");
+    }
+}
 
 const Vector& Sphere::center() const { return _center; }
 
 double Sphere::radius() const { return _radius; }
+
+const Material& Sphere::material() const { return *_material; }
 
 bool Sphere::hit(const Ray& ray) const {
     Vector D = ray.direction();

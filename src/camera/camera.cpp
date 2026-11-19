@@ -47,7 +47,7 @@ void Camera::render(Sphere& sphere, Image& image) {
 
 Colour Camera::trace(Ray& ray, Sphere& sphere) {
     if (sphere.hit(ray)) {
-        return Colour(1.0, 0.0, 0.0);
+        return sphere.material().shade();
     }
 
     return Colour(0.0, 0.0, 0.0);

@@ -1,6 +1,8 @@
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include "camera/camera.h"
+#include "material/flat_shader.h"
+#include <memory>
 
 TEST_CASE("A camera keeps its position and faces positive Z", "[camera]") {
     const Camera camera(Vector(1.0, 2.0, 3.0));
@@ -59,15 +61,16 @@ TEST_CASE("Pixel rays scale with screen width and image resolution", "[camera]")
 
 TEST_CASE("Camera trace returns red for a hit and black for a miss", "[camera]") {
     Camera camera(Vector(0.0, 0.0, 0.0), 2.0);
-    Sphere sphere(Vector(0.0, 0.0, 3.0), 1.0);
+    Sphere sphere(Vector(0.0, 0.0, 3.0), 1.0,
+                  std::make_shared<FlatShader>(Colour(0.0, 1.0, 0.0)));
     Ray hitRay(Vector(0.0, 0.0, 0.0), Vector(0.0, 0.0, 1.0));
     Ray missRay(Vector(0.0, 0.0, 0.0), Vector(0.0, 1.0, 1.0));
 
     const Colour hitColour = camera.trace(hitRay, sphere);
     const Colour missColour = camera.trace(missRay, sphere);
 
-    REQUIRE(hitColour.r() == Catch::Approx(1.0));
-    REQUIRE(hitColour.g() == Catch::Approx(0.0));
+    REQUIRE(hitColour.r() == Catch::Approx(0.0));
+    REQUIRE(hitColour.g() == Catch::Approx(1.0));
     REQUIRE(hitColour.b() == Catch::Approx(0.0));
     REQUIRE(missColour.r() == Catch::Approx(0.0));
     REQUIRE(missColour.g() == Catch::Approx(0.0));
@@ -76,7 +79,8 @@ TEST_CASE("Camera trace returns red for a hit and black for a miss", "[camera]")
 
 TEST_CASE("Camera render fills the image with traced pixel colours", "[camera]") {
     Camera camera(Vector(0.0, 0.0, 0.0), 2.0);
-    Sphere sphere(Vector(0.0, 0.0, 3.0), 1.0);
+    Sphere sphere(Vector(0.0, 0.0, 3.0), 1.0,
+                  std::make_shared<FlatShader>(Colour(1.0, 0.0, 0.0)));
     Image image(3, 3);
 
     camera.render(sphere, image);
