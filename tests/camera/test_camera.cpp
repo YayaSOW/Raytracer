@@ -2,6 +2,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include "camera/camera.h"
 #include "material/flat_shader.h"
+#include "material/lambert_shader.h"
 #include <memory>
 
 TEST_CASE("A camera keeps its position and faces positive Z", "[camera]") {
@@ -63,11 +64,12 @@ TEST_CASE("Camera trace returns the sphere material colour for a hit", "[camera]
     Camera camera(Vector(0.0, 0.0, 0.0), 2.0);
     Sphere sphere(Vector(0.0, 0.0, 3.0), 1.0,
                   std::make_shared<FlatShader>(Colour(0.0, 1.0, 0.0)));
+    const Light light(Vector(0.0, 0.0, 1.0), Colour(1.0, 1.0, 1.0));
     Ray hitRay(Vector(0.0, 0.0, 0.0), Vector(0.0, 0.0, 1.0));
     Ray missRay(Vector(0.0, 0.0, 0.0), Vector(0.0, 1.0, 1.0));
 
-    const Colour hitColour = camera.trace(hitRay, sphere);
-    const Colour missColour = camera.trace(missRay, sphere);
+    const Colour hitColour = camera.trace(hitRay, sphere, light);
+    const Colour missColour = camera.trace(missRay, sphere, light);
 
     REQUIRE(hitColour.r() == Catch::Approx(0.0));
     REQUIRE(hitColour.g() == Catch::Approx(1.0));
@@ -80,10 +82,11 @@ TEST_CASE("Camera trace returns the sphere material colour for a hit", "[camera]
 TEST_CASE("Camera render fills the image with traced pixel colours", "[camera]") {
     Camera camera(Vector(0.0, 0.0, 0.0), 2.0);
     Sphere sphere(Vector(0.0, 0.0, 3.0), 1.0,
-                  std::make_shared<FlatShader>(Colour(1.0, 0.0, 0.0)));
+                  std::make_shared<LambertShader>(Colour(1.0, 0.0, 0.0)));
     Image image(3, 3);
+    const Light light(Vector(0.0, 0.0, 0.0), Colour(1.0, 1.0, 1.0));
 
-    camera.render(sphere, image);
+    camera.render(sphere, image, light);
 
     REQUIRE(image.pixel(1, 1).r() == Catch::Approx(1.0));
     REQUIRE(image.pixel(1, 1).g() == Catch::Approx(0.0));

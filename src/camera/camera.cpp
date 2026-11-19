@@ -33,7 +33,7 @@ Ray Camera::rayThroughPixel(int column, int row, int imageWidth, int imageHeight
     return Ray(_position, Vector(screenX, screenY, direction().z()));
 }
 
-void Camera::render(Sphere& sphere, Image& image) {
+void Camera::render(Sphere& sphere, Image& image, const Light& light) {
     for (unsigned int row = 0; row < image.height(); ++row) {
         for (unsigned int column = 0; column < image.width(); ++column) {
             Ray ray = rayThroughPixel(
@@ -41,15 +41,15 @@ void Camera::render(Sphere& sphere, Image& image) {
                 static_cast<int>(row),
                 static_cast<int>(image.width()),
                 static_cast<int>(image.height()));
-            image.setPixel(column, row, trace(ray, sphere));
+            image.setPixel(column, row, trace(ray, sphere, light));
         }
     }
 }
 
-Colour Camera::trace(Ray& ray, Sphere& sphere) {
+Colour Camera::trace(Ray& ray, Sphere& sphere, const Light& light) {
     const std::optional<HitInfo> hitInfo = sphere.hit(ray);
     if (hitInfo) {
-        return hitInfo->material->shade();
+        return hitInfo->material->shade(*hitInfo, light);
     }
 
     return Colour(0.0, 0.0, 0.0);
