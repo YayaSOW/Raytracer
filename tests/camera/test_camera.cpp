@@ -13,3 +13,46 @@ TEST_CASE("A camera keeps its position and faces positive Z", "[camera]") {
     REQUIRE(direction.y() == Catch::Approx(0.0));
     REQUIRE(direction.z() == Catch::Approx(1.0));
 }
+
+TEST_CASE("A camera ray through the center points along positive Z", "[camera]") {
+    const Camera camera(Vector(0.0, 0.0, -1.0), 5.0);
+
+    const Ray ray = camera.rayThroughCenter();
+
+    REQUIRE(ray.origin().x() == Catch::Approx(0.0));
+    REQUIRE(ray.origin().y() == Catch::Approx(0.0));
+    REQUIRE(ray.origin().z() == Catch::Approx(-1.0));
+    REQUIRE(ray.direction().x() == Catch::Approx(0.0));
+    REQUIRE(ray.direction().y() == Catch::Approx(0.0));
+    REQUIRE(ray.direction().z() == Catch::Approx(1.0));
+}
+
+TEST_CASE("Pixel rays use screen coordinates centered on the image", "[camera]") {
+    const Camera camera(Vector(0.0, 0.0, 0.0), 5.0);
+
+    const Ray center = camera.rayThroughPixel(2, 1, 5, 3);
+    const Ray topRight = camera.rayThroughPixel(4, 0, 5, 3);
+    const Ray bottomLeft = camera.rayThroughPixel(0, 2, 5, 3);
+
+    REQUIRE(center.direction().x() == Catch::Approx(0.0));
+    REQUIRE(center.direction().y() == Catch::Approx(0.0));
+    REQUIRE(center.direction().z() == Catch::Approx(1.0));
+
+    REQUIRE(topRight.direction().x() == Catch::Approx(2.0));
+    REQUIRE(topRight.direction().y() == Catch::Approx(1.0));
+    REQUIRE(topRight.direction().z() == Catch::Approx(1.0));
+
+    REQUIRE(bottomLeft.direction().x() == Catch::Approx(-2.0));
+    REQUIRE(bottomLeft.direction().y() == Catch::Approx(-1.0));
+    REQUIRE(bottomLeft.direction().z() == Catch::Approx(1.0));
+}
+
+TEST_CASE("Pixel rays scale with screen width and image resolution", "[camera]") {
+    const Camera camera(Vector(0.0, 0.0, 0.0), 2.0);
+
+    const Ray ray = camera.rayThroughPixel(384, 64, 512, 256);
+
+    REQUIRE(ray.direction().x() == Catch::Approx(0.5));
+    REQUIRE(ray.direction().y() == Catch::Approx(0.25));
+    REQUIRE(ray.direction().z() == Catch::Approx(1.0));
+}

@@ -4,32 +4,30 @@
 #include "image/image.h"
 #include "io/png_saver.h"
 #include "ray/ray.h"
-#include <iostream>
 
 int main() {
-    std::cout << "Hello, Raytracer!\n";
+    constexpr unsigned int width = 800;
+    constexpr unsigned int height = 600;
+    constexpr double viewHeight = 2.4;
+    constexpr double viewWidth = viewHeight * width / height;
 
-    Camera camera(Vector(0, 0, -1));
-    Ray ray = camera.rayThroughCenter();
+    Image image(width, height);
+    Camera camera(Vector(0.0, 0.0, -1.0), viewWidth);
+    Sphere sphere(Vector(0.0, 0.0, 9.0), 5.0);
+    const Colour red(1.0, 0.0, 0.0);
 
-    // Sphere, centre et rayon
-    Sphere sphere(Vector(0, 0, 9), 5);
+    for (unsigned int y = 0; y < height; ++y) {
+        for (unsigned int x = 0; x < width; ++x) {
+            const Ray ray = camera.rayThroughPixel(x, y, width, height);
 
-
-    Colour colour(0, 0, 0);
-    bool hit = sphere.hit(ray);
-    if (hit) {
-       colour = Colour(1, 0, 0);
+            if (sphere.hit(ray)) {
+                image.setPixel(x, y, red);
+            }
+        }
     }
 
-    std::cout << "Colour: (" << colour.r() << ", " << colour.g() << ", " << colour.b() << ")\n"; 
-
-
-    Image image(256, 256);
-    image.setPixel(128, 128, colour);
-
-    PngSaver saver = PngSaver();
-    saver.save(image, "output.png");
+    PngSaver saver;
+    saver.save(image, "sphere.png");
 
     return 0;
 }
