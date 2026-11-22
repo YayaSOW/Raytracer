@@ -23,3 +23,8 @@ TEST_CASE("Vectors can be subtracted", "[vector]") {
     REQUIRE(result.y() == Catch::Approx(2.0));
     REQUIRE(result.z() == Catch::Approx(-1.0));
 }
+
+TEST_CASE("Vectors can be dotted", "[vector]") {
+    REQUIRE(Vector(3.0, 4.0, 0.0).dot(Vector(4.0, 3.0, 0.0)) == Catch::Approx(24.0));
+    REQUIRE(Vector(3.0, 4.0, 0.0).dot(Vector(4.0, -3.0, 0.0)) == Catch::Approx(0.0));
+}

@@ -16,6 +16,7 @@ public:
 
     Vector operator+(const Vector& other) const;
     Vector operator-(const Vector& other) const;
+    double dot(const Vector& other) const;
 };
 
 #endif
