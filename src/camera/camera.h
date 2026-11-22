@@ -21,8 +21,7 @@ public:
     Ray rayThroughCenter() const;
     Ray rayThroughPixel(int column, int row, int imageWidth, int imageHeight) const;
 
-    void render(Sphere& sphere, Image& image, const Light& light);
-    Colour trace(Ray& ray, Sphere& sphere, const Light& light);
+    void render(const Sphere& sphere, Image& image, const Light& light);
 };
 
 #endif

@@ -21,7 +21,6 @@ public:
     double radius() const;
     const Material& material() const;
 
-    // Est ce que ce rayon me touche
     std::optional<HitInfo> hit(const Ray& ray) const;
 };
 

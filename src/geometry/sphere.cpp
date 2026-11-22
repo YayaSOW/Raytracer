@@ -1,5 +1,4 @@
 #include "sphere.h"
-#include "math/vector.h"
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>
@@ -19,10 +18,8 @@ double Sphere::radius() const { return _radius; }
 const Material& Sphere::material() const { return *_material; }
 
 std::optional<HitInfo> Sphere::hit(const Ray& ray) const {
+    const Vector offset = ray.origin() - _center;
     const Vector& direction = ray.direction();
-    const Vector& origin = ray.origin();
-
-    const Vector offset = origin - _center;
     const double a = direction.dot(direction);
     if (a == 0.0) {
         return std::nullopt;
@@ -30,7 +27,6 @@ std::optional<HitInfo> Sphere::hit(const Ray& ray) const {
 
     const double b = 2.0 * direction.dot(offset);
     const double c = offset.dot(offset) - _radius * _radius;
-
     const double discriminant = b * b - 4.0 * a * c;
     if (discriminant < 0.0) {
         return std::nullopt;
@@ -49,7 +45,6 @@ std::optional<HitInfo> Sphere::hit(const Ray& ray) const {
     const double t = t1IsValid && t2IsValid
                          ? std::min(t1, t2)
                          : (t1IsValid ? t1 : t2);
-
     const Vector point = ray.at(t);
     const Vector normal = (point - _center).normalised();
 
