@@ -4,10 +4,9 @@
 #include "material.h"
 
 class FlatShader : public Material {
-private:
-    Colour _colour;
-
 public:
+    using Material::shade;
+
     explicit FlatShader(const Colour& colour);
 
     Colour shade(const HitInfo& hitInfo, const Light& light) const override;

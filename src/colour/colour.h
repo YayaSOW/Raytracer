@@ -15,4 +15,6 @@ public:
     double b() const;
 };
 
+Colour operator*(double scalar, const Colour& colour);
+
 #endif
