@@ -6,8 +6,21 @@
 #include "ray/ray.h"
 #include "test_helpers.h"
 #include <memory>
+#include <stdexcept>
 
 using Catch::Matchers::WithinAbs;
+
+TEST_CASE("A sphere must have a positive radius", "[sphere]") {
+    REQUIRE_THROWS_AS(
+        Sphere(Vector(0.0, 0.0, 9.0), 0.0,
+               std::make_shared<FlatShader>(Colour(1.0, 0.0, 0.0))),
+        std::invalid_argument);
+
+    REQUIRE_THROWS_AS(
+        Sphere(Vector(0.0, 0.0, 9.0), -1.0,
+               std::make_shared<FlatShader>(Colour(1.0, 0.0, 0.0))),
+        std::invalid_argument);
+}
 
 TEST_CASE("Sphere at (0,0,9) radius 5: getters and ray hit", "[sphere]") {
     Sphere sphere(Vector(0.0, 0.0, 9.0), 5.0,

@@ -1,33 +1,16 @@
 #include "plane.h"
 
-#include <cmath>
 #include <stdexcept>
 #include <utility>
 
 namespace {
 
-double dot(const Vector& first, const Vector& second) {
-    return first.x() * second.x() +
-           first.y() * second.y() +
-           first.z() * second.z();
-}
-
 Vector normalised(const Vector& vector) {
-    const double length = std::sqrt(dot(vector, vector));
-    if (length == 0.0) {
+    if (vector.length() == 0.0) {
         throw std::invalid_argument("Plane normal must not be zero");
     }
 
-    return Vector(vector.x() / length,
-                  vector.y() / length,
-                  vector.z() / length);
-}
-
-Vector pointAt(const Ray& ray, double t) {
-    return Vector(
-        ray.origin().x() + t * ray.direction().x(),
-        ray.origin().y() + t * ray.direction().y(),
-        ray.origin().z() + t * ray.direction().z());
+    return vector.normalised();
 }
 
 }
@@ -42,19 +25,16 @@ Plane::Plane(const Vector& point,
 }
 
 std::optional<Hit> Plane::hit(const Ray& ray) const {
-    const double denominator = dot(_normal, ray.direction());
+    const double denominator = _normal.dot(ray.direction());
     if (denominator == 0.0) {
         return std::nullopt;
     }
 
-    const Vector toPlane(
-        _point.x() - ray.origin().x(),
-        _point.y() - ray.origin().y(),
-        _point.z() - ray.origin().z());
-    const double t = dot(_normal, toPlane) / denominator;
+    const Vector toPlane = _point - ray.origin();
+    const double t = _normal.dot(toPlane) / denominator;
     if (t <= 0.0) {
         return std::nullopt;
     }
 
-    return Hit{t, pointAt(ray, t), _normal, _material};
+    return Hit{t, ray.at(t), _normal, _material};
 }

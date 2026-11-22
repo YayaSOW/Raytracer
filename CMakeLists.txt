@@ -51,10 +51,19 @@ add_executable(tests
   tests/test_main.cpp
   tests/test_helpers.cpp
   tests/math/test_vector.cpp
+  tests/ray/test_ray.cpp
+  tests/colour/test_colour.cpp
   tests/geometry/test_plane.cpp
+  tests/geometry/test_sphere.cpp
+  tests/material/test_material.cpp
+  tests/material/test_flat_shader.cpp
+  tests/material/test_lambert_shader.cpp
+  tests/light/test_light.cpp
   tests/scene/test_scene.cpp
-  tests/camera/test_camera.cpp
   tests/render/test_trace.cpp
+  tests/camera/test_camera.cpp
+  tests/image/test_image.cpp
+  tests/io/test_png_saver.cpp
   src/math/vector.cpp
   src/ray/ray.cpp
   src/geometry/plane.cpp
@@ -63,12 +72,15 @@ add_executable(tests
   src/colour/colour.cpp
   src/material/material.cpp
   src/material/flat_shader.cpp
+  src/material/lambert_shader.cpp
+  src/light/light.cpp
   src/image/image.cpp
   src/camera/camera.cpp
   src/render/trace.cpp
+  src/io/png_saver.cpp
 )
 target_include_directories(tests PRIVATE src tests)
-target_link_libraries(tests PRIVATE Catch2::Catch2WithMain)
+target_link_libraries(tests PRIVATE Catch2::Catch2WithMain lodepng)
 
 include(CTest)
 include(Catch)
