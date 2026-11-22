@@ -1,16 +1,29 @@
-#include <iostream>
-#include "math/vector.h"
+#include <memory>
+#include "camera/camera.h"
+#include "geometry/plane.h"
+#include "geometry/sphere.h"
+#include "io/png_saver.h"
+#include "material/flat_shader.h"
+#include "scene/scene.h"
 
 int main() {
-    std::cout << "Hello, Raytracer!\n";
+    constexpr unsigned int width = 800;
+    constexpr unsigned int height = 600;
+    constexpr double screenHeight = 2.4;
+    constexpr double screenWidth = screenHeight * width / height;
 
-    Vector v1(1.0, 2.0, 3.0);
-    Vector v2(4.0, 5.0, 6.0);
-    Vector v3 = v1 + v2;
-    Vector v4 = v1 - v2;
+    const Camera camera(Vector(0.0, 0.0, -1.0), screenWidth);
+    Scene scene(Vector(-1.0, 1.0, -1.0));
+    scene.add(std::make_unique<Sphere>(
+        Vector(0.0, 0.0, 9.0), 5.0,
+        std::make_shared<FlatShader>(Colour(1.0, 0.0, 0.0))));
+    scene.add(std::make_unique<Plane>(
+        Vector(0.0, -5.0, 0.0), Vector(0.0, 1.0, 0.0),
+        std::make_shared<FlatShader>(Colour(0.8, 0.8, 0.8))));
 
-    std::cout << "Result: (" << v3.x() << ", " << v3.y() << ", " << v3.z() << ")\n";
-    std::cout << "Result: (" << v4.x() << ", " << v4.y() << ", " << v4.z() << ")\n";
+    Image image = camera.render(scene, static_cast<int>(width), static_cast<int>(height));
+    PngSaver saver;
+    saver.save(image, "image.png");
 
     return 0;
 }

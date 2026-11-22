@@ -33,16 +33,22 @@ Ray Camera::rayThroughPixel(int column, int row, int imageWidth, int imageHeight
     return Ray(_position, Vector(screenX, screenY, direction().z()));
 }
 
-void Camera::render(const Sphere& sphere, Image& image, const Vector& toLight) {
+Image Camera::render(const Scene& scene, int width, int height) const {
+    if (width <= 0 || height <= 0) {
+        throw std::invalid_argument("Image dimensions must be positive");
+    }
+
+    Image image(static_cast<unsigned int>(width), static_cast<unsigned int>(height));
     const Trace trace;
-    for (unsigned int row = 0; row < image.height(); ++row) {
-        for (unsigned int column = 0; column < image.width(); ++column) {
-            const Ray ray = rayThroughPixel(
-                static_cast<int>(column),
-                static_cast<int>(row),
-                static_cast<int>(image.width()),
-                static_cast<int>(image.height()));
-            image.setPixel(column, row, trace.trace(ray, sphere, toLight));
+    for (int row = 0; row < height; ++row) {
+        for (int column = 0; column < width; ++column) {
+            const Ray ray = rayThroughPixel(column, row, width, height);
+            image.setPixel(
+                static_cast<unsigned int>(column),
+                static_cast<unsigned int>(row),
+                trace.trace(ray, scene));
         }
     }
+
+    return image;
 }
