@@ -64,6 +64,7 @@ package "geometry" {
         - _point: Vector
         - _normal: Vector
         - _material: shared_ptr~const Material~
+        + Plane(point: const Vector&, normal: const Vector&, material: shared_ptr~const Material~)
         + hit(ray: Ray): optional~Hit~
     }
 
@@ -154,9 +155,9 @@ Material <|-- FlatShader
 Material <|-- LambertShader
 ImageSaver <|-- PngSaver
 
-Scene "1" *-- "0..*" Shape : owns
-Sphere --> Material : material
-Plane --> Material : material
+Scene "1" *-- "0..*" Shape : contains
+Sphere "1" *-- "1" Material : owns
+Plane "1" *-- "1" Material : owns
 Hit --> Material : material
 HitInfo --> Material : material
 Material --> Colour : stores
