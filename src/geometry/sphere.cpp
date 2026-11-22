@@ -15,6 +15,8 @@ const Vector& Sphere::center() const { return _center; }
 
 double Sphere::radius() const { return _radius; }
 
+const Colour& Sphere::colour() const { return _material->colour(); }
+
 const Material& Sphere::material() const { return *_material; }
 
 std::optional<HitInfo> Sphere::hit(const Ray& ray) const {

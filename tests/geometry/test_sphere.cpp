@@ -12,6 +12,7 @@ TEST_CASE("Sphere at (0,0,9) radius 5: getters and ray hit", "[sphere]") {
 
     requireVectorsEqual(sphere.center(), Vector(0.0, 0.0, 9.0));
     REQUIRE(sphere.radius() == Catch::Approx(5.0));
+    requireColoursEqual(sphere.colour(), Colour(1.0, 0.0, 0.0));
     Ray ray(Vector(0.0, 0.0, -1.0), Vector(0.0, 0.0, 1.0));
     const auto hit = sphere.hit(ray);
     REQUIRE(hit.has_value());
