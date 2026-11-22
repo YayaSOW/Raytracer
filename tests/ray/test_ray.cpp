@@ -16,3 +16,10 @@ TEST_CASE("A ray calculates a point at parameter t", "[ray]") {
 
     requireVectorsEqual(point, Vector(7.0, 10.0, 3.0));
 }
+
+TEST_CASE("A ray with the client's floor direction calculates points at t", "[ray]") {
+    const Ray ray(Vector(0.0, 8.0, 0.0), Vector(3.0, -4.0, 0.0));
+
+    requireVectorsEqual(ray.at(0.0), Vector(0.0, 8.0, 0.0));
+    requireVectorsEqual(ray.at(2.0), Vector(6.0, 0.0, 0.0));
+}

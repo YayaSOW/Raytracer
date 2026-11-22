@@ -19,7 +19,7 @@ const Colour& Sphere::colour() const { return _material->colour(); }
 
 const Material& Sphere::material() const { return *_material; }
 
-std::optional<HitInfo> Sphere::hit(const Ray& ray) const {
+std::optional<Hit> Sphere::hit(const Ray& ray) const {
     const Vector offset = ray.origin() - _center;
     const Vector& direction = ray.direction();
     const double a = direction.dot(direction);
@@ -38,8 +38,8 @@ std::optional<HitInfo> Sphere::hit(const Ray& ray) const {
     const double t1 = (-b - root) / (2.0 * a);
     const double t2 = (-b + root) / (2.0 * a);
 
-    const bool t1IsValid = t1 >= 0.0;
-    const bool t2IsValid = t2 >= 0.0;
+    const bool t1IsValid = t1 > 0.0;
+    const bool t2IsValid = t2 > 0.0;
     if (!t1IsValid && !t2IsValid) {
         return std::nullopt;
     }
@@ -48,7 +48,7 @@ std::optional<HitInfo> Sphere::hit(const Ray& ray) const {
                          ? std::min(t1, t2)
                          : (t1IsValid ? t1 : t2);
     const Vector point = ray.at(t);
-    const Vector normal = (point - _center).normalised();
+    const Vector normal = (1.0 / _radius) * (point - _center);
 
-    return HitInfo{point, normal, _material};
+    return Hit{t, point, normal, _material};
 }

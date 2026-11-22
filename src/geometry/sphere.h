@@ -1,7 +1,7 @@
 #ifndef SPHERE_H
 #define SPHERE_H
 
-#include "geometry/hit_info.h"
+#include "geometry/hit.h"
 #include "math/vector.h"
 #include "material/material.h"
 #include "ray/ray.h"
@@ -22,7 +22,7 @@ public:
     const Colour& colour() const;
     const Material& material() const;
 
-    std::optional<HitInfo> hit(const Ray& ray) const;
+    std::optional<Hit> hit(const Ray& ray) const;
 };
 
 #endif
