@@ -37,8 +37,7 @@ Requires [Docker](https://www.docker.com/) and either:
 
 1. Open the repository folder in VS Code or Zed.
 2. When prompted, click **"Reopen in Container"** (VS Code) or **"Use Dev Container"** (Zed).
-3. The container image provides GCC, CMake ≥ 3.20, and Git. Catch2 and LodePNG
-   are downloaded automatically at first build.
+3. The container image provides GCC, CMake ≥ 3.20, and Git. Catch2 is downloaded automatically at first build.
 4. CMake configures and builds automatically on container creation (`postCreateCommand`).
 
 ### Option B — Native (macOS / Linux / Windows)

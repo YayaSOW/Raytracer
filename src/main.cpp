@@ -1,25 +1,16 @@
-#include "camera/camera.h"
-#include "geometry/sphere.h"
-#include "image/image.h"
-#include "io/png_saver.h"
-#include "material/lambert_shader.h"
-#include <memory>
+#include <iostream>
+#include "math/vector.h"
 
 int main() {
-    constexpr unsigned int width = 800;
-    constexpr unsigned int height = 600;
-    constexpr double viewHeight = 2.4;
-    constexpr double viewWidth = viewHeight * width / height;
+    std::cout << "Hello, Raytracer!\n";
 
-    Image image(width, height);
-    Camera camera(Vector(0.0, 0.0, -1.0), viewWidth);
-    const auto yellowMaterial = std::make_shared<LambertShader>(Colour(1.0, 1.0, 0.0));
-    Sphere sphere(Vector(0.0, 0.0, 9.0), 5.0, yellowMaterial);
-    const Vector toLight = Vector(-1.0, 1.0, -1.0).normalised();
-    camera.render(sphere, image, toLight);
+    Vector v1(1.0, 2.0, 3.0);
+    Vector v2(4.0, 5.0, 6.0);
+    Vector v3 = v1 + v2;
+    Vector v4 = v1 - v2;
 
-    PngSaver saver;
-    saver.save(image, "image.png");
+    std::cout << "Result: (" << v3.x() << ", " << v3.y() << ", " << v3.z() << ")\n";
+    std::cout << "Result: (" << v4.x() << ", " << v4.y() << ", " << v4.z() << ")\n";
 
     return 0;
 }
