@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Main executable
-add_executable(raytracer src/main.cpp src/math/vector.cpp src/ray/ray.cpp src/geometry/plane.cpp)
+add_executable(raytracer src/main.cpp src/math/vector.cpp src/ray/ray.cpp src/geometry/plane.cpp src/scene/scene.cpp)
 target_include_directories(raytracer PRIVATE src)
 
 # Testing
@@ -24,9 +24,12 @@ add_executable(tests
   tests/test_helpers.cpp
   tests/math/test_vector.cpp
   tests/geometry/test_plane.cpp
+  tests/scene/test_scene.cpp
   src/math/vector.cpp
   src/ray/ray.cpp
   src/geometry/plane.cpp
+  src/geometry/sphere.cpp
+  src/scene/scene.cpp
   src/colour/colour.cpp
   src/material/material.cpp
   src/material/flat_shader.cpp
