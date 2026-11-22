@@ -23,3 +23,24 @@ TEST_CASE("Vectors can be subtracted", "[vector]") {
     REQUIRE(result.y() == Catch::Approx(2.0));
     REQUIRE(result.z() == Catch::Approx(-1.0));
 }
+
+TEST_CASE("Vectors can be dotted", "[vector]") {
+    REQUIRE(Vector(3.0, 4.0, 0.0).dot(Vector(4.0, 3.0, 0.0)) == Catch::Approx(24.0));
+    REQUIRE(Vector(3.0, 4.0, 0.0).dot(Vector(4.0, -3.0, 0.0)) == Catch::Approx(0.0));
+}
+
+TEST_CASE("Vectors can be multiplied by a scalar", "[vector]") {
+    const Vector result = 2.0 * Vector(3.0, 4.0, 0.0);
+
+    REQUIRE(result.x() == Catch::Approx(6.0));
+    REQUIRE(result.y() == Catch::Approx(8.0));
+    REQUIRE(result.z() == Catch::Approx(0.0));
+}
+
+TEST_CASE("Vectors can be normalised", "[vector]") {
+    const Vector result = Vector(3.0, 4.0, 0.0).normalised();
+
+    REQUIRE(result.x() == Catch::Approx(0.6));
+    REQUIRE(result.y() == Catch::Approx(0.8));
+    REQUIRE(result.z() == Catch::Approx(0.0));
+}

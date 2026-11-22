@@ -8,5 +8,8 @@ const Vector& Ray::origin() const { return _origin; }
 const Vector& Ray::direction() const { return _direction; }
 
 Vector Ray::at(double t) const {
-    return _origin + t * _direction;
+    return Vector(
+        _origin.x() + t * _direction.x(),
+        _origin.y() + t * _direction.y(),
+        _origin.z() + t * _direction.z());
 }

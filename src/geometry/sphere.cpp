@@ -6,6 +6,9 @@
 
 Sphere::Sphere(const Vector& center, double radius, std::shared_ptr<const Material> material)
     : _center(center), _radius(radius), _material(std::move(material)) {
+    if (_radius <= 0.0) {
+        throw std::invalid_argument("Sphere radius must be positive");
+    }
     if (!_material) {
         throw std::invalid_argument("Sphere material must not be null");
     }

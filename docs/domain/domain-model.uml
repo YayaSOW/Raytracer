@@ -1,0 +1,179 @@
+@startuml
+title Raytracer domain model
+left to right direction
+skinparam classAttributeIconSize 0
+
+package "math" {
+    class Vector {
+        - _x: double
+        - _y: double
+        - _z: double
+        + x(): double
+        + y(): double
+        + z(): double
+        + length(): double
+        + normalised(): Vector
+        + dot(other: Vector): double
+        + operator+(other: Vector): Vector
+        + operator-(other: Vector): Vector
+    }
+}
+
+package "colour" {
+    class Colour {
+        - _r: double
+        - _g: double
+        - _b: double
+        + r(): double
+        + g(): double
+        + b(): double
+    }
+}
+
+package "geometry" {
+    class Ray {
+        - _origin: Vector
+        - _direction: Vector
+        + origin(): const Vector&
+        + direction(): const Vector&
+        + at(t: double): Vector
+    }
+
+    class Hit {
+        + t: double
+        + point: Vector
+        + normal: Vector
+        + material: shared_ptr~const Material~
+    }
+
+    abstract class Shape {
+        + hit(ray: Ray): optional~Hit~
+    }
+
+    class Sphere {
+        - _center: Vector
+        - _radius: double
+        - _material: shared_ptr~const Material~
+        + center(): const Vector&
+        + radius(): double
+        + material(): const Material&
+        + hit(ray: Ray): optional~Hit~
+    }
+
+    class Plane {
+        - _point: Vector
+        - _normal: Vector
+        - _material: shared_ptr~const Material~
+        + Plane(point: const Vector&, normal: const Vector&, material: shared_ptr~const Material~)
+        + hit(ray: Ray): optional~Hit~
+    }
+
+    class HitInfo {
+        + point: Vector
+        + normal: Vector
+        + material: shared_ptr~const Material~
+    }
+}
+
+package "lighting and materials" {
+    class Light {
+        - _position: Vector
+        - _colour: Colour
+        + position(): const Vector&
+        + colour(): const Colour&
+    }
+
+    abstract class Material {
+        - _colour: Colour
+        + Material(colour: const Colour&)
+        + colour(): const Colour&
+        + shade(normal: const Vector&, toLight: const Vector&): Colour
+        + shade(hitInfo: const HitInfo&, light: const Light&): Colour
+    }
+
+    class FlatShader {
+        + FlatShader(colour: const Colour&)
+        + shade(hitInfo: const HitInfo&, light: const Light&): Colour
+    }
+
+    class LambertShader {
+        + LambertShader(colour: const Colour&)
+        + shade(hitInfo: const HitInfo&, light: const Light&): Colour
+    }
+}
+
+package "rendering" {
+    class Scene {
+        - _toLight: Vector
+        - _shapes: vector~unique_ptr~Shape~~
+        + Scene(toLight: const Vector&)
+        + toLight(): Vector
+        + add(shape: unique_ptr~Shape~): void
+        + nearestHit(ray: const Ray&): optional~Hit~
+    }
+
+    class Trace {
+        + trace(ray: const Ray&, scene: const Scene&): Colour
+    }
+
+    class Camera {
+        - _position: Vector
+        - _screenWidth: double
+        + Camera(position: const Vector&, screenWidth: double = 2.0)
+        + position(): const Vector&
+        + direction(): Vector
+        + rayThroughCenter(): Ray
+        + rayThroughPixel(column: int, row: int, imageWidth: int, imageHeight: int): Ray
+        + render(scene: const Scene&, width: int, height: int): Image
+    }
+
+    class Image {
+        - _width: unsigned int
+        - _height: unsigned int
+        - _pixels: vector~Colour~
+        + Image(width: unsigned int, height: unsigned int)
+        + width(): unsigned int
+        + height(): unsigned int
+        + setPixel(x: unsigned int, y: unsigned int, colour: const Colour&): void
+        + pixel(x: unsigned int, y: unsigned int): const Colour&
+    }
+}
+
+package "image output" {
+    abstract class ImageSaver {
+        + save(image: Image&, outputPath: const string&): void
+    }
+
+    class PngSaver {
+        + save(image: Image&, outputPath: const string&): void
+    }
+}
+
+Shape <|-- Sphere
+Shape <|-- Plane
+Material <|-- FlatShader
+Material <|-- LambertShader
+ImageSaver <|-- PngSaver
+
+Scene "1" *-- "0..*" Shape : contains
+Sphere "1" *-- "1" Material : owns
+Plane "1" *-- "1" Material : owns
+Hit --> Material : material
+HitInfo --> Material : material
+Material --> Colour : stores
+Light --> Vector : position
+Light --> Colour : colour
+Ray --> Vector : origin and direction
+Sphere --> Vector : center
+Plane --> Vector : point and normal
+Scene --> Vector : sun direction
+Image "1" *-- "0..*" Colour : pixels
+Camera --> Vector : position
+Camera ..> Scene : renders
+Camera ..> Trace : per-pixel trace
+Trace ..> Scene : nearest hit
+Trace ..> Material : shades hit
+Material ..> HitInfo : shade overload
+Material ..> Light : shade overload
+ImageSaver ..> Image : saves
+@enduml

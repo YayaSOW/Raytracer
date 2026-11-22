@@ -1,6 +1,8 @@
 #include <catch2/catch_test_macros.hpp>
 #include "camera/camera.h"
+#include "geometry/sphere.h"
 #include "material/flat_shader.h"
+#include "scene/scene.h"
 #include "test_helpers.h"
 #include <memory>
 
@@ -44,26 +46,26 @@ TEST_CASE("Pixel rays scale with screen width and image resolution", "[camera]")
 }
 
 TEST_CASE("Camera render fills the image with traced pixel colours", "[camera]") {
-    Camera camera(Vector(0.0, 0.0, 0.0), 2.0);
-    Sphere sphere(Vector(0.0, 0.0, 3.0), 1.0,
-                  std::make_shared<FlatShader>(Colour(1.0, 0.0, 0.0)));
-    Image image(3, 3);
-    const Vector toLight(0.0, 0.0, -1.0);
+    const Camera camera(Vector(0.0, 0.0, 0.0), 2.0);
+    Scene scene(Vector(0.0, 0.0, -1.0));
+    scene.add(std::make_unique<Sphere>(
+        Vector(0.0, 0.0, 3.0), 1.0,
+        std::make_shared<FlatShader>(Colour(1.0, 0.0, 0.0))));
 
-    camera.render(sphere, image, toLight);
+    const Image image = camera.render(scene, 3, 3);
 
     requireColoursEqual(image.pixel(1, 1), Colour(1.0, 0.0, 0.0));
     requireColoursEqual(image.pixel(0, 0), Colour(0.0, 0.0, 0.0));
 }
 
 TEST_CASE("Camera render shades a plus of sphere pixels", "[camera]") {
-    Camera camera(Vector(0.0, 0.0, -1.0), 2.5);
-    Sphere sphere(Vector(0.0, 0.0, 9.0), 5.0,
-                  std::make_shared<FlatShader>(Colour(1.0, 0.0, 0.0)));
-    Image image(5, 3);
-    const Vector toLight(0.0, 0.0, -1.0);
+    const Camera camera(Vector(0.0, 0.0, -1.0), 2.5);
+    Scene scene(Vector(0.0, 0.0, -1.0));
+    scene.add(std::make_unique<Sphere>(
+        Vector(0.0, 0.0, 9.0), 5.0,
+        std::make_shared<FlatShader>(Colour(1.0, 0.0, 0.0))));
 
-    camera.render(sphere, image, toLight);
+    const Image image = camera.render(scene, 5, 3);
 
     for (unsigned int row = 0; row < image.height(); ++row) {
         for (unsigned int column = 0; column < image.width(); ++column) {

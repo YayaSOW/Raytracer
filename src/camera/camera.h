@@ -2,10 +2,10 @@
 #define CAMERA_H
 
 #include "colour/colour.h"
-#include "geometry/sphere.h"
 #include "image/image.h"
 #include "math/vector.h"
 #include "ray/ray.h"
+#include "scene/scene.h"
 
 class Camera {
 private:
@@ -20,7 +20,7 @@ public:
     Ray rayThroughCenter() const;
     Ray rayThroughPixel(int column, int row, int imageWidth, int imageHeight) const;
 
-    void render(const Sphere& sphere, Image& image, const Vector& toLight);
+    Image render(const Scene& scene, int width, int height) const;
 };
 
 #endif
