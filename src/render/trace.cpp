@@ -1,11 +1,9 @@
 #include "render/trace.h"
-#include "geometry/hit_info.h"
 
-Colour Trace::trace(const Ray& ray, const Sphere& sphere, const Light& light) const {
+Colour Trace::trace(const Ray& ray, const Sphere& sphere, const Vector& toLight) const {
     const std::optional<Hit> hit = sphere.hit(ray);
     if (hit) {
-        const HitInfo hitInfo{hit->point, hit->normal, hit->material};
-        return hit->material->shade(hitInfo, light);
+        return hit->material->shade(hit->normal, toLight);
     }
 
     return Colour(0.0, 0.0, 0.0);

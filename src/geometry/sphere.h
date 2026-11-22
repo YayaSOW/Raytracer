@@ -19,7 +19,6 @@ public:
 
     const Vector& center() const;
     double radius() const;
-    const Colour& colour() const;
     const Material& material() const;
 
     std::optional<Hit> hit(const Ray& ray) const;

@@ -33,7 +33,7 @@ Ray Camera::rayThroughPixel(int column, int row, int imageWidth, int imageHeight
     return Ray(_position, Vector(screenX, screenY, direction().z()));
 }
 
-void Camera::render(const Sphere& sphere, Image& image, const Light& light) {
+void Camera::render(const Sphere& sphere, Image& image, const Vector& toLight) {
     const Trace trace;
     for (unsigned int row = 0; row < image.height(); ++row) {
         for (unsigned int column = 0; column < image.width(); ++column) {
@@ -42,7 +42,7 @@ void Camera::render(const Sphere& sphere, Image& image, const Light& light) {
                 static_cast<int>(row),
                 static_cast<int>(image.width()),
                 static_cast<int>(image.height()));
-            image.setPixel(column, row, trace.trace(ray, sphere, light));
+            image.setPixel(column, row, trace.trace(ray, sphere, toLight));
         }
     }
 }
