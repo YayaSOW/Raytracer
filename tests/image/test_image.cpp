@@ -1,6 +1,6 @@
-#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include "image/image.h"
+#include "test_helpers.h"
 
 TEST_CASE("setPixel stores a colour at its column and row", "[image]") {
     Image image(4, 3);
@@ -16,13 +16,9 @@ TEST_CASE("setPixel stores a colour at its column and row", "[image]") {
             const Colour& pixel = image.pixel(x, y);
 
             if (x == 3 && y == 2) {
-                REQUIRE(pixel.r() == Catch::Approx(1.0));
-                REQUIRE(pixel.g() == Catch::Approx(0.5));
-                REQUIRE(pixel.b() == Catch::Approx(0.25));
+                requireColoursEqual(pixel, colour);
             } else {
-                REQUIRE(pixel.r() == Catch::Approx(0.0));
-                REQUIRE(pixel.g() == Catch::Approx(0.0));
-                REQUIRE(pixel.b() == Catch::Approx(0.0));
+                requireColoursEqual(pixel, Colour(0.0, 0.0, 0.0));
             }
         }
     }

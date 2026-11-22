@@ -43,6 +43,7 @@ Our architecture decisions live in `docs/adr/`. Read them before changing the bu
 ## Rules
 
 - Organize source files by concept under `src/<concept>/` and matching tests under `tests/<concept>/`.
+- Use `tests/test_helpers.h` to compare `Vector` and `Colour` values approximately in tests.
 - Prefix all private member variables with an underscore (for example, `_value`).
 - Do not prefix accessor names with `get`; use the property name instead (for example, `x()`).
 - Never go against an accepted ADR. To change a decision, write a new ADR with status `Proposed` and ask the user.

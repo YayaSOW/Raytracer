@@ -1,7 +1,7 @@
-#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include "material/lambert_shader.h"
 #include "render/trace.h"
+#include "test_helpers.h"
 #include <memory>
 
 TEST_CASE("Trace gives the sphere's colour when the ray hits it", "[trace]") {
@@ -13,9 +13,7 @@ TEST_CASE("Trace gives the sphere's colour when the ray hits it", "[trace]") {
 
     const Colour colour = tracer.trace(ray, sphere, light);
 
-    REQUIRE(colour.r() == Catch::Approx(1.0));
-    REQUIRE(colour.g() == Catch::Approx(0.0));
-    REQUIRE(colour.b() == Catch::Approx(0.0));
+    requireColoursEqual(colour, Colour(1.0, 0.0, 0.0));
 }
 
 TEST_CASE("Trace gives black when the ray misses the sphere", "[trace]") {
@@ -27,7 +25,5 @@ TEST_CASE("Trace gives black when the ray misses the sphere", "[trace]") {
 
     const Colour colour = tracer.trace(ray, sphere, light);
 
-    REQUIRE(colour.r() == Catch::Approx(0.0));
-    REQUIRE(colour.g() == Catch::Approx(0.0));
-    REQUIRE(colour.b() == Catch::Approx(0.0));
+    requireColoursEqual(colour, Colour(0.0, 0.0, 0.0));
 }

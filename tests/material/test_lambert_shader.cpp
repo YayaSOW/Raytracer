@@ -1,8 +1,8 @@
-#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include "geometry/hit_info.h"
 #include "light/light.h"
 #include "material/lambert_shader.h"
+#include "test_helpers.h"
 
 TEST_CASE("LambertShader scales surface colour by light colour and angle", "[material]") {
     const LambertShader shader(Colour(0.8, 0.4, 0.2));
@@ -13,9 +13,7 @@ TEST_CASE("LambertShader scales surface colour by light colour and angle", "[mat
 
     const Colour colour = shader.shade(hitInfo, light);
 
-    REQUIRE(colour.r() == Catch::Approx(0.32));
-    REQUIRE(colour.g() == Catch::Approx(0.32));
-    REQUIRE(colour.b() == Catch::Approx(0.04));
+    requireColoursEqual(colour, Colour(0.32, 0.32, 0.04));
 }
 
 TEST_CASE("LambertShader returns black when the light is behind the surface", "[material]") {
@@ -27,7 +25,5 @@ TEST_CASE("LambertShader returns black when the light is behind the surface", "[
 
     const Colour colour = shader.shade(hitInfo, light);
 
-    REQUIRE(colour.r() == Catch::Approx(0.0));
-    REQUIRE(colour.g() == Catch::Approx(0.0));
-    REQUIRE(colour.b() == Catch::Approx(0.0));
+    requireColoursEqual(colour, Colour(0.0, 0.0, 0.0));
 }

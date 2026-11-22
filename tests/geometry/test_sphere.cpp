@@ -3,30 +3,27 @@
 #include "geometry/sphere.h"
 #include "material/flat_shader.h"
 #include "ray/ray.h"
+#include "test_helpers.h"
 #include <memory>
 
 TEST_CASE("Sphere at (0,0,9) radius 5: getters and ray hit", "[sphere]") {
     Sphere sphere(Vector(0.0, 0.0, 9.0), 5.0,
                   std::make_shared<FlatShader>(Colour(1.0, 0.0, 0.0)));
 
-    REQUIRE(sphere.center().x() == Catch::Approx(0.0));
-    REQUIRE(sphere.center().y() == Catch::Approx(0.0));
-    REQUIRE(sphere.center().z() == Catch::Approx(9.0));
+    requireVectorsEqual(sphere.center(), Vector(0.0, 0.0, 9.0));
     REQUIRE(sphere.radius() == Catch::Approx(5.0));
     Ray ray(Vector(0.0, 0.0, -1.0), Vector(0.0, 0.0, 1.0));
     const auto hit = sphere.hit(ray);
     REQUIRE(hit.has_value());
-    REQUIRE(hit->point.z() == Catch::Approx(4.0));
-    REQUIRE(hit->normal.z() == Catch::Approx(-1.0));
+    requireVectorsEqual(hit->point, Vector(0.0, 0.0, 4.0));
+    requireVectorsEqual(hit->normal, Vector(0.0, 0.0, -1.0));
 }
 
 TEST_CASE("Sphere at (10,0,9) radius 5: getters and ray miss", "[sphere]") {
     Sphere sphere(Vector(10.0, 0.0, 9.0), 5.0,
                   std::make_shared<FlatShader>(Colour(1.0, 0.0, 0.0)));
 
-    REQUIRE(sphere.center().x() == Catch::Approx(10.0));
-    REQUIRE(sphere.center().y() == Catch::Approx(0.0));
-    REQUIRE(sphere.center().z() == Catch::Approx(9.0));
+    requireVectorsEqual(sphere.center(), Vector(10.0, 0.0, 9.0));
     REQUIRE(sphere.radius() == Catch::Approx(5.0));
 
     Ray ray(Vector(0.0, 0.0, -1.0), Vector(0.0, 0.0, 1.0));
@@ -38,9 +35,7 @@ TEST_CASE("Sphere at (0,0,-20) radius 5: getters and ray miss (behind ray)",
     Sphere sphere(Vector(0.0, 0.0, -20.0), 5.0,
                   std::make_shared<FlatShader>(Colour(1.0, 0.0, 0.0)));
 
-    REQUIRE(sphere.center().x() == Catch::Approx(0.0));
-    REQUIRE(sphere.center().y() == Catch::Approx(0.0));
-    REQUIRE(sphere.center().z() == Catch::Approx(-20.0));
+    requireVectorsEqual(sphere.center(), Vector(0.0, 0.0, -20.0));
     REQUIRE(sphere.radius() == Catch::Approx(5.0));
 
     Ray ray(Vector(0.0, 0.0, -1.0), Vector(0.0, 0.0, 1.0));
@@ -51,9 +46,7 @@ TEST_CASE("Sphere at (5,0,9) radius 5: getters and ray hit (edge)", "[sphere]") 
     Sphere sphere(Vector(5.0, 0.0, 9.0), 5.0,
                   std::make_shared<FlatShader>(Colour(1.0, 0.0, 0.0)));
 
-    REQUIRE(sphere.center().x() == Catch::Approx(5.0));
-    REQUIRE(sphere.center().y() == Catch::Approx(0.0));
-    REQUIRE(sphere.center().z() == Catch::Approx(9.0));
+    requireVectorsEqual(sphere.center(), Vector(5.0, 0.0, 9.0));
     REQUIRE(sphere.radius() == Catch::Approx(5.0));
 
     Ray ray(Vector(0.0, 0.0, -1.0), Vector(0.0, 0.0, 1.0));

@@ -33,8 +33,8 @@ FetchContent_MakeAvailable(Catch2)
 
 enable_testing()
 
-add_executable(tests tests/test_main.cpp tests/math/test_vector.cpp tests/ray/test_ray.cpp tests/geometry/test_sphere.cpp tests/camera/test_camera.cpp tests/colour/test_colour.cpp tests/image/test_image.cpp tests/io/test_png_saver.cpp tests/render/test_trace.cpp tests/material/test_flat_shader.cpp tests/material/test_lambert_shader.cpp tests/light/test_light.cpp src/math/vector.cpp src/ray/ray.cpp src/geometry/sphere.cpp src/camera/camera.cpp src/colour/colour.cpp src/image/image.cpp src/io/png_saver.cpp src/render/trace.cpp src/material/flat_shader.cpp src/material/lambert_shader.cpp src/light/light.cpp)
-target_include_directories(tests PRIVATE src)
+add_executable(tests tests/test_main.cpp tests/test_helpers.cpp tests/math/test_vector.cpp tests/ray/test_ray.cpp tests/geometry/test_sphere.cpp tests/camera/test_camera.cpp tests/colour/test_colour.cpp tests/image/test_image.cpp tests/io/test_png_saver.cpp tests/render/test_trace.cpp tests/material/test_flat_shader.cpp tests/material/test_lambert_shader.cpp tests/light/test_light.cpp src/math/vector.cpp src/ray/ray.cpp src/geometry/sphere.cpp src/camera/camera.cpp src/colour/colour.cpp src/image/image.cpp src/io/png_saver.cpp src/render/trace.cpp src/material/flat_shader.cpp src/material/lambert_shader.cpp src/light/light.cpp)
+target_include_directories(tests PRIVATE src tests)
 target_link_libraries(tests PRIVATE Catch2::Catch2WithMain lodepng)
 
 include(CTest)

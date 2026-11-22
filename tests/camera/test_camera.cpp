@@ -1,19 +1,15 @@
-#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include "camera/camera.h"
 #include "material/flat_shader.h"
+#include "test_helpers.h"
 #include <memory>
 
 TEST_CASE("A camera keeps its position and faces positive Z", "[camera]") {
     const Camera camera(Vector(1.0, 2.0, 3.0));
     const Vector direction = camera.direction();
 
-    REQUIRE(camera.position().x() == Catch::Approx(1.0));
-    REQUIRE(camera.position().y() == Catch::Approx(2.0));
-    REQUIRE(camera.position().z() == Catch::Approx(3.0));
-    REQUIRE(direction.x() == Catch::Approx(0.0));
-    REQUIRE(direction.y() == Catch::Approx(0.0));
-    REQUIRE(direction.z() == Catch::Approx(1.0));
+    requireVectorsEqual(camera.position(), Vector(1.0, 2.0, 3.0));
+    requireVectorsEqual(direction, Vector(0.0, 0.0, 1.0));
 }
 
 TEST_CASE("A camera ray through the center points along positive Z", "[camera]") {
@@ -21,12 +17,8 @@ TEST_CASE("A camera ray through the center points along positive Z", "[camera]")
 
     const Ray ray = camera.rayThroughCenter();
 
-    REQUIRE(ray.origin().x() == Catch::Approx(0.0));
-    REQUIRE(ray.origin().y() == Catch::Approx(0.0));
-    REQUIRE(ray.origin().z() == Catch::Approx(-1.0));
-    REQUIRE(ray.direction().x() == Catch::Approx(0.0));
-    REQUIRE(ray.direction().y() == Catch::Approx(0.0));
-    REQUIRE(ray.direction().z() == Catch::Approx(1.0));
+    requireVectorsEqual(ray.origin(), Vector(0.0, 0.0, -1.0));
+    requireVectorsEqual(ray.direction(), Vector(0.0, 0.0, 1.0));
 }
 
 TEST_CASE("Pixel rays use screen coordinates centered on the image", "[camera]") {
@@ -36,17 +28,11 @@ TEST_CASE("Pixel rays use screen coordinates centered on the image", "[camera]")
     const Ray topRight = camera.rayThroughPixel(4, 0, 5, 3);
     const Ray bottomLeft = camera.rayThroughPixel(0, 2, 5, 3);
 
-    REQUIRE(center.direction().x() == Catch::Approx(0.0));
-    REQUIRE(center.direction().y() == Catch::Approx(0.0));
-    REQUIRE(center.direction().z() == Catch::Approx(1.0));
+    requireVectorsEqual(center.direction(), Vector(0.0, 0.0, 1.0));
 
-    REQUIRE(topRight.direction().x() == Catch::Approx(2.0));
-    REQUIRE(topRight.direction().y() == Catch::Approx(1.0));
-    REQUIRE(topRight.direction().z() == Catch::Approx(1.0));
+    requireVectorsEqual(topRight.direction(), Vector(2.0, 1.0, 1.0));
 
-    REQUIRE(bottomLeft.direction().x() == Catch::Approx(-2.0));
-    REQUIRE(bottomLeft.direction().y() == Catch::Approx(-1.0));
-    REQUIRE(bottomLeft.direction().z() == Catch::Approx(1.0));
+    requireVectorsEqual(bottomLeft.direction(), Vector(-2.0, -1.0, 1.0));
 }
 
 TEST_CASE("Pixel rays scale with screen width and image resolution", "[camera]") {
@@ -54,9 +40,7 @@ TEST_CASE("Pixel rays scale with screen width and image resolution", "[camera]")
 
     const Ray ray = camera.rayThroughPixel(384, 64, 512, 256);
 
-    REQUIRE(ray.direction().x() == Catch::Approx(0.5));
-    REQUIRE(ray.direction().y() == Catch::Approx(0.25));
-    REQUIRE(ray.direction().z() == Catch::Approx(1.0));
+    requireVectorsEqual(ray.direction(), Vector(0.5, 0.25, 1.0));
 }
 
 TEST_CASE("Camera render fills the image with traced pixel colours", "[camera]") {
@@ -68,10 +52,6 @@ TEST_CASE("Camera render fills the image with traced pixel colours", "[camera]")
 
     camera.render(sphere, image, light);
 
-    REQUIRE(image.pixel(1, 1).r() == Catch::Approx(1.0));
-    REQUIRE(image.pixel(1, 1).g() == Catch::Approx(0.0));
-    REQUIRE(image.pixel(1, 1).b() == Catch::Approx(0.0));
-    REQUIRE(image.pixel(0, 0).r() == Catch::Approx(0.0));
-    REQUIRE(image.pixel(0, 0).g() == Catch::Approx(0.0));
-    REQUIRE(image.pixel(0, 0).b() == Catch::Approx(0.0));
+    requireColoursEqual(image.pixel(1, 1), Colour(1.0, 0.0, 0.0));
+    requireColoursEqual(image.pixel(0, 0), Colour(0.0, 0.0, 0.0));
 }
