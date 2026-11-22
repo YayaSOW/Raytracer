@@ -1,0 +1,48 @@
+#include "camera.h"
+#include "render/trace.h"
+#include <cmath>
+#include <stdexcept>
+
+Camera::Camera(const Vector& position, double screenWidth)
+    : _position(position), _screenWidth(screenWidth) {
+    if (!std::isfinite(_screenWidth) || _screenWidth <= 0.0) {
+        throw std::invalid_argument("Screen width must be positive and finite");
+    }
+}
+
+const Vector& Camera::position() const { return _position; }
+
+Vector Camera::direction() const { return Vector(0.0, 0.0, 1.0); }
+
+Ray Camera::rayThroughCenter() const {
+    return Ray(_position, direction());
+}
+
+Ray Camera::rayThroughPixel(int column, int row, int imageWidth, int imageHeight) const {
+    if (imageWidth <= 0 || imageHeight <= 0) {
+        throw std::invalid_argument("Image dimensions must be positive");
+    }
+    if (column < 0 || column >= imageWidth || row < 0 || row >= imageHeight) {
+        throw std::out_of_range("Pixel coordinates are outside the image");
+    }
+
+    const double pixelSize = _screenWidth / imageWidth;
+    const double screenX = (column - imageWidth / 2) * pixelSize;
+    const double screenY = (imageHeight / 2 - row) * pixelSize;
+
+    return Ray(_position, Vector(screenX, screenY, direction().z()));
+}
+
+void Camera::render(const Sphere& sphere, Image& image, const Vector& toLight) {
+    const Trace trace;
+    for (unsigned int row = 0; row < image.height(); ++row) {
+        for (unsigned int column = 0; column < image.width(); ++column) {
+            const Ray ray = rayThroughPixel(
+                static_cast<int>(column),
+                static_cast<int>(row),
+                static_cast<int>(image.width()),
+                static_cast<int>(image.height()));
+            image.setPixel(column, row, trace.trace(ray, sphere, toLight));
+        }
+    }
+}
