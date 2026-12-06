@@ -19,6 +19,8 @@ public:
     Vector operator+(const Vector& other) const;
     Vector operator-(const Vector& other) const;
     double dot(const Vector& other) const;
+    Vector cross(const Vector& other) const;
+    Vector operator*(double scalar) const;
 };
 
 Vector operator*(double scalar, const Vector& vector);

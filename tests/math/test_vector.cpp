@@ -1,6 +1,7 @@
 #include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include "math/vector.h"
+#include "test_helpers.h"
 
 TEST_CASE("Vectors can be added", "[vector]") {
     const Vector first(1.0, 2.0, 3.0);
@@ -27,6 +28,36 @@ TEST_CASE("Vectors can be subtracted", "[vector]") {
 TEST_CASE("Vectors can be dotted", "[vector]") {
     REQUIRE(Vector(3.0, 4.0, 0.0).dot(Vector(4.0, 3.0, 0.0)) == Catch::Approx(24.0));
     REQUIRE(Vector(3.0, 4.0, 0.0).dot(Vector(4.0, -3.0, 0.0)) == Catch::Approx(0.0));
+}
+
+TEST_CASE("cross: x cross y = z", "[vector]") {
+    const Vector result = Vector(1.0, 0.0, 0.0).cross(Vector(0.0, 1.0, 0.0));
+
+    requireVectorsEqual(result, Vector(0.0, 0.0, 1.0));
+}
+
+TEST_CASE("cross: y cross x = -z", "[vector]") {
+    const Vector result = Vector(0.0, 1.0, 0.0).cross(Vector(1.0, 0.0, 0.0));
+
+    requireVectorsEqual(result, Vector(0.0, 0.0, -1.0));
+}
+
+TEST_CASE("cross: vecteurs parallèles donnent le vecteur nul", "[vector]") {
+    const Vector result = Vector(1.0, 2.0, 3.0).cross(Vector(2.0, 4.0, 6.0));
+
+    requireVectorsEqual(result, Vector(0.0, 0.0, 0.0));
+}
+
+TEST_CASE("operator*: multiplication par 2", "[vector]") {
+    const Vector result = Vector(1.0, -2.0, 3.0) * 2.0;
+
+    requireVectorsEqual(result, Vector(2.0, -4.0, 6.0));
+}
+
+TEST_CASE("operator*: multiplication par -1 inverse le vecteur", "[vector]") {
+    const Vector result = Vector(1.0, -2.0, 3.0) * -1.0;
+
+    requireVectorsEqual(result, Vector(-1.0, 2.0, -3.0));
 }
 
 TEST_CASE("Vectors can be multiplied by a scalar", "[vector]") {

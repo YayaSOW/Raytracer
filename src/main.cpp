@@ -2,8 +2,11 @@
 #include "camera/camera.h"
 #include "geometry/plane.h"
 #include "geometry/sphere.h"
+#include "geometry/triangle.h"
+#include "io/jpeg_saver.h"
 #include "io/png_saver.h"
 #include "material/flat_shader.h"
+#include "material/lambert_shader.h"
 #include "scene/scene.h"
 
 int main() {
@@ -20,10 +23,17 @@ int main() {
     scene.add(std::make_unique<Plane>(
         Vector(0.0, -5.0, 0.0), Vector(0.0, 1.0, 0.0),
         std::make_shared<FlatShader>(Colour(0.8, 0.8, 0.8))));
+    scene.add(std::make_unique<Triangle>(
+        Vector(2.5, -1.5, 4.0),
+        Vector(5.5, -1.5, 4.0),
+        Vector(4.0, 1.5, 4.0),
+        std::make_shared<LambertShader>(Colour(0.1, 0.7, 0.2))));
 
     Image image = camera.render(scene, static_cast<int>(width), static_cast<int>(height));
-    PngSaver saver;
-    saver.save(image, "image.png");
+    PngSaver pngSaver;
+    pngSaver.save(image, "image.png");
+    JpegSaver jpegSaver;
+    jpegSaver.save(image, "image.jpg");
 
     return 0;
 }

@@ -1,8 +1,8 @@
 # Domain model
 
 This class diagram describes the current ray-tracer types and their main
-relationships. The companion [`domain-model.uml`](./domain-model.uml) is the
-same model in PlantUML source format.
+relationships. The companion [`domain-model.mdj`](./domain-model.mdj) is the
+same model in StarUML format.
 
 ```mermaid
 classDiagram
@@ -18,8 +18,10 @@ classDiagram
         +length() double
         +normalised() Vector
         +dot(other: Vector) double
+        +cross(other: Vector) Vector
         +operator+(other: Vector) Vector
         +operator-(other: Vector) Vector
+        +operator*(scalar: double) Vector
     }
 
     class Colour {
@@ -65,6 +67,15 @@ classDiagram
         -Vector _point
         -Vector _normal
         -shared_ptr~const Material~ _material
+        +hit(ray: Ray) optional~Hit~
+    }
+
+    class Triangle {
+        -Vector _a
+        -Vector _b
+        -Vector _c
+        -shared_ptr~const Material~ _material
+        +Triangle(a: Vector, b: Vector, c: Vector, material: shared_ptr~const Material~)
         +hit(ray: Ray) optional~Hit~
     }
 
@@ -140,15 +151,25 @@ classDiagram
         +save(image: Image, outputPath: string) void
     }
 
+    class JpegSaver {
+        -int _quality
+        +JpegSaver(quality: int = 90)
+        +save(image: Image, outputPath: string) void
+    }
+
     Shape <|-- Sphere
     Shape <|-- Plane
+    Shape <|-- Triangle
     Material <|-- FlatShader
     Material <|-- LambertShader
     ImageSaver <|-- PngSaver
+    ImageSaver <|-- JpegSaver
 
     Scene "1" *-- "0..*" Shape : owns
     Sphere --> Material : shared material
     Plane --> Material : shared material
+    Triangle *-- Material : shared material
+    Triangle --> Vector : vertices
     Hit --> Material : shared material
     HitInfo --> Material : shared material
     Material --> Colour : stores

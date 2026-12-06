@@ -1,0 +1,2363 @@
+{
+  "_type": "Project",
+  "name": "Raytracer domain model",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "AAAAAMOD00000002",
+      "name": "Raytracer",
+      "ownedElements": [
+        {
+          "_type": "UMLPackage",
+          "_id": "AAAAAPAC00000003",
+          "name": "math",
+          "visibility": "public",
+          "ownedElements": [
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000004",
+              "name": "Vector",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000005",
+                  "name": "_x",
+                  "visibility": "private",
+                  "type": "double"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000006",
+                  "name": "_y",
+                  "visibility": "private",
+                  "type": "double"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000007",
+                  "name": "_z",
+                  "visibility": "private",
+                  "type": "double"
+                }
+              ],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000009",
+                  "name": "x",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000008",
+                      "name": "",
+                      "type": "double",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000011",
+                  "name": "y",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000010",
+                      "name": "",
+                      "type": "double",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000013",
+                  "name": "z",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000012",
+                      "name": "",
+                      "type": "double",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000015",
+                  "name": "length",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000014",
+                      "name": "",
+                      "type": "double",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000017",
+                  "name": "normalised",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000016",
+                      "name": "",
+                      "type": "Vector",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000020",
+                  "name": "dot",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000018",
+                      "name": "other",
+                      "type": "Vector",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000019",
+                      "name": "",
+                      "type": "double",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000023",
+                  "name": "operator+",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000021",
+                      "name": "other",
+                      "type": "Vector",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000022",
+                      "name": "",
+                      "type": "Vector",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000026",
+                  "name": "operator-",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000024",
+                      "name": "other",
+                      "type": "Vector",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000025",
+                      "name": "",
+                      "type": "Vector",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000300",
+                  "name": "cross",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000301",
+                      "name": "other",
+                      "type": "Vector",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000302",
+                      "name": "",
+                      "type": "Vector",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000303",
+                  "name": "operator*",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000304",
+                      "name": "scalar",
+                      "type": "double",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000305",
+                      "name": "",
+                      "type": "Vector",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "AAAAAPAC00000027",
+          "name": "colour",
+          "visibility": "public",
+          "ownedElements": [
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000028",
+              "name": "Colour",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000029",
+                  "name": "_r",
+                  "visibility": "private",
+                  "type": "double"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000030",
+                  "name": "_g",
+                  "visibility": "private",
+                  "type": "double"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000031",
+                  "name": "_b",
+                  "visibility": "private",
+                  "type": "double"
+                }
+              ],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000033",
+                  "name": "r",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000032",
+                      "name": "",
+                      "type": "double",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000035",
+                  "name": "g",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000034",
+                      "name": "",
+                      "type": "double",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000037",
+                  "name": "b",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000036",
+                      "name": "",
+                      "type": "double",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "AAAAAPAC00000038",
+          "name": "geometry",
+          "visibility": "public",
+          "ownedElements": [
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000039",
+              "name": "Ray",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000040",
+                  "name": "_origin",
+                  "visibility": "private",
+                  "type": "Vector"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000041",
+                  "name": "_direction",
+                  "visibility": "private",
+                  "type": "Vector"
+                }
+              ],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000043",
+                  "name": "origin",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000042",
+                      "name": "",
+                      "type": "const Vector&",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000045",
+                  "name": "direction",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000044",
+                      "name": "",
+                      "type": "const Vector&",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000048",
+                  "name": "at",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000046",
+                      "name": "t",
+                      "type": "double",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000047",
+                      "name": "",
+                      "type": "Vector",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000049",
+              "name": "Hit",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000050",
+                  "name": "t",
+                  "visibility": "public",
+                  "type": "double"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000051",
+                  "name": "point",
+                  "visibility": "public",
+                  "type": "Vector"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000052",
+                  "name": "normal",
+                  "visibility": "public",
+                  "type": "Vector"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000053",
+                  "name": "material",
+                  "visibility": "public",
+                  "type": "shared_ptr<const Material>"
+                }
+              ],
+              "operations": []
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000054",
+              "name": "Shape",
+              "visibility": "public",
+              "isAbstract": true,
+              "attributes": [],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000057",
+                  "name": "hit",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000055",
+                      "name": "ray",
+                      "type": "Ray",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000056",
+                      "name": "",
+                      "type": "optional<Hit>",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000058",
+              "name": "Sphere",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000059",
+                  "name": "_center",
+                  "visibility": "private",
+                  "type": "Vector"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000060",
+                  "name": "_radius",
+                  "visibility": "private",
+                  "type": "double"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000061",
+                  "name": "_material",
+                  "visibility": "private",
+                  "type": "shared_ptr<const Material>"
+                }
+              ],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000063",
+                  "name": "center",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000062",
+                      "name": "",
+                      "type": "const Vector&",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000065",
+                  "name": "radius",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000064",
+                      "name": "",
+                      "type": "double",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000067",
+                  "name": "material",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000066",
+                      "name": "",
+                      "type": "const Material&",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000070",
+                  "name": "hit",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000068",
+                      "name": "ray",
+                      "type": "Ray",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000069",
+                      "name": "",
+                      "type": "optional<Hit>",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000071",
+              "name": "Plane",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000072",
+                  "name": "_point",
+                  "visibility": "private",
+                  "type": "Vector"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000073",
+                  "name": "_normal",
+                  "visibility": "private",
+                  "type": "Vector"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000074",
+                  "name": "_material",
+                  "visibility": "private",
+                  "type": "shared_ptr<const Material>"
+                }
+              ],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000078",
+                  "name": "Plane",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000075",
+                      "name": "point",
+                      "type": "const Vector&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000076",
+                      "name": "normal",
+                      "type": "const Vector&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000077",
+                      "name": "material",
+                      "type": "shared_ptr<const Material>",
+                      "direction": "in"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000081",
+                  "name": "hit",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000079",
+                      "name": "ray",
+                      "type": "Ray",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000080",
+                      "name": "",
+                      "type": "optional<Hit>",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000082",
+              "name": "HitInfo",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000083",
+                  "name": "point",
+                  "visibility": "public",
+                  "type": "Vector"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000084",
+                  "name": "normal",
+                  "visibility": "public",
+                  "type": "Vector"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000085",
+                  "name": "material",
+                  "visibility": "public",
+                  "type": "shared_ptr<const Material>"
+                }
+              ],
+              "operations": []
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000306",
+              "name": "Triangle",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000307",
+                  "name": "_a",
+                  "visibility": "private",
+                  "type": "Vector"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000308",
+                  "name": "_b",
+                  "visibility": "private",
+                  "type": "Vector"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000309",
+                  "name": "_c",
+                  "visibility": "private",
+                  "type": "Vector"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000310",
+                  "name": "_material",
+                  "visibility": "private",
+                  "type": "shared_ptr<const Material>"
+                }
+              ],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000311",
+                  "name": "Triangle",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000312",
+                      "name": "a",
+                      "type": "const Vector&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000313",
+                      "name": "b",
+                      "type": "const Vector&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000314",
+                      "name": "c",
+                      "type": "const Vector&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000315",
+                      "name": "material",
+                      "type": "shared_ptr<const Material>",
+                      "direction": "in"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000316",
+                  "name": "hit",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000317",
+                      "name": "ray",
+                      "type": "const Ray&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000318",
+                      "name": "",
+                      "type": "optional<Hit>",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "AAAAAPAC00000086",
+          "name": "lighting and materials",
+          "visibility": "public",
+          "ownedElements": [
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000087",
+              "name": "Light",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000088",
+                  "name": "_position",
+                  "visibility": "private",
+                  "type": "Vector"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000089",
+                  "name": "_colour",
+                  "visibility": "private",
+                  "type": "Colour"
+                }
+              ],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000091",
+                  "name": "position",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000090",
+                      "name": "",
+                      "type": "const Vector&",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000093",
+                  "name": "colour",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000092",
+                      "name": "",
+                      "type": "const Colour&",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000094",
+              "name": "Material",
+              "visibility": "public",
+              "isAbstract": true,
+              "attributes": [
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000095",
+                  "name": "_colour",
+                  "visibility": "private",
+                  "type": "Colour"
+                }
+              ],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000097",
+                  "name": "Material",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000096",
+                      "name": "colour",
+                      "type": "const Colour&",
+                      "direction": "in"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000099",
+                  "name": "colour",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000098",
+                      "name": "",
+                      "type": "const Colour&",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000103",
+                  "name": "shade",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000100",
+                      "name": "normal",
+                      "type": "const Vector&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000101",
+                      "name": "toLight",
+                      "type": "const Vector&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000102",
+                      "name": "",
+                      "type": "Colour",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000107",
+                  "name": "shade",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000104",
+                      "name": "hitInfo",
+                      "type": "const HitInfo&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000105",
+                      "name": "light",
+                      "type": "const Light&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000106",
+                      "name": "",
+                      "type": "Colour",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000108",
+              "name": "FlatShader",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000110",
+                  "name": "FlatShader",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000109",
+                      "name": "colour",
+                      "type": "const Colour&",
+                      "direction": "in"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000114",
+                  "name": "shade",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000111",
+                      "name": "hitInfo",
+                      "type": "const HitInfo&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000112",
+                      "name": "light",
+                      "type": "const Light&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000113",
+                      "name": "",
+                      "type": "Colour",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000115",
+              "name": "LambertShader",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000117",
+                  "name": "LambertShader",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000116",
+                      "name": "colour",
+                      "type": "const Colour&",
+                      "direction": "in"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000121",
+                  "name": "shade",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000118",
+                      "name": "hitInfo",
+                      "type": "const HitInfo&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000119",
+                      "name": "light",
+                      "type": "const Light&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000120",
+                      "name": "",
+                      "type": "Colour",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "AAAAAPAC00000122",
+          "name": "rendering",
+          "visibility": "public",
+          "ownedElements": [
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000123",
+              "name": "Scene",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000124",
+                  "name": "_toLight",
+                  "visibility": "private",
+                  "type": "Vector"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000125",
+                  "name": "_shapes",
+                  "visibility": "private",
+                  "type": "vector<unique_ptr<Shape>>"
+                }
+              ],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000127",
+                  "name": "Scene",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000126",
+                      "name": "toLight",
+                      "type": "const Vector&",
+                      "direction": "in"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000129",
+                  "name": "toLight",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000128",
+                      "name": "",
+                      "type": "Vector",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000132",
+                  "name": "add",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000130",
+                      "name": "shape",
+                      "type": "unique_ptr<Shape>",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000131",
+                      "name": "",
+                      "type": "void",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000135",
+                  "name": "nearestHit",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000133",
+                      "name": "ray",
+                      "type": "const Ray&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000134",
+                      "name": "",
+                      "type": "optional<Hit>",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000136",
+              "name": "Trace",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000140",
+                  "name": "trace",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000137",
+                      "name": "ray",
+                      "type": "const Ray&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000138",
+                      "name": "scene",
+                      "type": "const Scene&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000139",
+                      "name": "",
+                      "type": "Colour",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000141",
+              "name": "Camera",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000142",
+                  "name": "_position",
+                  "visibility": "private",
+                  "type": "Vector"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000143",
+                  "name": "_screenWidth",
+                  "visibility": "private",
+                  "type": "double"
+                }
+              ],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000146",
+                  "name": "Camera",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000144",
+                      "name": "position",
+                      "type": "const Vector&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000145",
+                      "name": "screenWidth",
+                      "type": "double",
+                      "direction": "in"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000148",
+                  "name": "position",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000147",
+                      "name": "",
+                      "type": "const Vector&",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000150",
+                  "name": "direction",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000149",
+                      "name": "",
+                      "type": "Vector",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000152",
+                  "name": "rayThroughCenter",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000151",
+                      "name": "",
+                      "type": "Ray",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000158",
+                  "name": "rayThroughPixel",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000153",
+                      "name": "column",
+                      "type": "int",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000154",
+                      "name": "row",
+                      "type": "int",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000155",
+                      "name": "imageWidth",
+                      "type": "int",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000156",
+                      "name": "imageHeight",
+                      "type": "int",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000157",
+                      "name": "",
+                      "type": "Ray",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000163",
+                  "name": "render",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000159",
+                      "name": "scene",
+                      "type": "const Scene&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000160",
+                      "name": "width",
+                      "type": "int",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000161",
+                      "name": "height",
+                      "type": "int",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000162",
+                      "name": "",
+                      "type": "Image",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000164",
+              "name": "Image",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000165",
+                  "name": "_width",
+                  "visibility": "private",
+                  "type": "unsigned int"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000166",
+                  "name": "_height",
+                  "visibility": "private",
+                  "type": "unsigned int"
+                },
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000167",
+                  "name": "_pixels",
+                  "visibility": "private",
+                  "type": "vector<Colour>"
+                }
+              ],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000170",
+                  "name": "Image",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000168",
+                      "name": "width",
+                      "type": "unsigned int",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000169",
+                      "name": "height",
+                      "type": "unsigned int",
+                      "direction": "in"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000172",
+                  "name": "width",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000171",
+                      "name": "",
+                      "type": "unsigned int",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000174",
+                  "name": "height",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000173",
+                      "name": "",
+                      "type": "unsigned int",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000179",
+                  "name": "setPixel",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000175",
+                      "name": "x",
+                      "type": "unsigned int",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000176",
+                      "name": "y",
+                      "type": "unsigned int",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000177",
+                      "name": "colour",
+                      "type": "const Colour&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000178",
+                      "name": "",
+                      "type": "void",
+                      "direction": "return"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000183",
+                  "name": "pixel",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000180",
+                      "name": "x",
+                      "type": "unsigned int",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000181",
+                      "name": "y",
+                      "type": "unsigned int",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000182",
+                      "name": "",
+                      "type": "const Colour&",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLPackage",
+          "_id": "AAAAAPAC00000184",
+          "name": "image output",
+          "visibility": "public",
+          "ownedElements": [
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000185",
+              "name": "ImageSaver",
+              "visibility": "public",
+              "isAbstract": true,
+              "attributes": [],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000189",
+                  "name": "save",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000186",
+                      "name": "image",
+                      "type": "Image&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000187",
+                      "name": "outputPath",
+                      "type": "const string&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000188",
+                      "name": "",
+                      "type": "void",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000190",
+              "name": "PngSaver",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000194",
+                  "name": "save",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000191",
+                      "name": "image",
+                      "type": "Image&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000192",
+                      "name": "outputPath",
+                      "type": "const string&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000193",
+                      "name": "",
+                      "type": "void",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "_type": "UMLClass",
+              "_id": "AAAAACLA00000319",
+              "name": "JpegSaver",
+              "visibility": "public",
+              "isAbstract": false,
+              "attributes": [
+                {
+                  "_type": "UMLAttribute",
+                  "_id": "AAAAAATT00000320",
+                  "name": "_quality",
+                  "visibility": "private",
+                  "type": "int"
+                }
+              ],
+              "operations": [
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000321",
+                  "name": "JpegSaver",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000322",
+                      "name": "quality",
+                      "type": "int",
+                      "direction": "in"
+                    }
+                  ]
+                },
+                {
+                  "_type": "UMLOperation",
+                  "_id": "AAAAAOPE00000323",
+                  "name": "save",
+                  "visibility": "public",
+                  "parameters": [
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000324",
+                      "name": "image",
+                      "type": "Image&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000325",
+                      "name": "outputPath",
+                      "type": "const string&",
+                      "direction": "in"
+                    },
+                    {
+                      "_type": "UMLParameter",
+                      "_id": "AAAAAPAR00000326",
+                      "name": "",
+                      "type": "void",
+                      "direction": "return"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "UMLGeneralization",
+          "_id": "AAAAAGEN00000195",
+          "name": "",
+          "source": {
+            "$ref": "AAAAACLA00000058"
+          },
+          "target": {
+            "$ref": "AAAAACLA00000054"
+          }
+        },
+        {
+          "_type": "UMLGeneralization",
+          "_id": "AAAAAGEN00000196",
+          "name": "",
+          "source": {
+            "$ref": "AAAAACLA00000071"
+          },
+          "target": {
+            "$ref": "AAAAACLA00000054"
+          }
+        },
+        {
+          "_type": "UMLGeneralization",
+          "_id": "AAAAAGEN00000197",
+          "name": "",
+          "source": {
+            "$ref": "AAAAACLA00000108"
+          },
+          "target": {
+            "$ref": "AAAAACLA00000094"
+          }
+        },
+        {
+          "_type": "UMLGeneralization",
+          "_id": "AAAAAGEN00000198",
+          "name": "",
+          "source": {
+            "$ref": "AAAAACLA00000115"
+          },
+          "target": {
+            "$ref": "AAAAACLA00000094"
+          }
+        },
+        {
+          "_type": "UMLGeneralization",
+          "_id": "AAAAAGEN00000199",
+          "name": "",
+          "source": {
+            "$ref": "AAAAACLA00000190"
+          },
+          "target": {
+            "$ref": "AAAAACLA00000185"
+          }
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAASS00000200",
+          "name": "Scene contains Shape",
+          "visibility": "public",
+          "memberEnds": [
+            "AAAAAEND00000201",
+            "AAAAAEND00000202"
+          ],
+          "ownedEnds": [
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000203",
+              "name": "scene",
+              "reference": {
+                "$ref": "AAAAACLA00000123"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "multiplicity": "1",
+              "aggregation": "none"
+            },
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000204",
+              "name": "contains",
+              "reference": {
+                "$ref": "AAAAACLA00000054"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "multiplicity": "0..*",
+              "aggregation": "composite"
+            }
+          ]
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAASS00000205",
+          "name": "Sphere owns Material",
+          "visibility": "public",
+          "memberEnds": [
+            "AAAAAEND00000206",
+            "AAAAAEND00000207"
+          ],
+          "ownedEnds": [
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000208",
+              "name": "sphere",
+              "reference": {
+                "$ref": "AAAAACLA00000058"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "multiplicity": "1",
+              "aggregation": "none"
+            },
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000209",
+              "name": "owns",
+              "reference": {
+                "$ref": "AAAAACLA00000094"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "multiplicity": "1",
+              "aggregation": "composite"
+            }
+          ]
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAASS00000210",
+          "name": "Plane owns Material",
+          "visibility": "public",
+          "memberEnds": [
+            "AAAAAEND00000211",
+            "AAAAAEND00000212"
+          ],
+          "ownedEnds": [
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000213",
+              "name": "plane",
+              "reference": {
+                "$ref": "AAAAACLA00000071"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "multiplicity": "1",
+              "aggregation": "none"
+            },
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000214",
+              "name": "owns",
+              "reference": {
+                "$ref": "AAAAACLA00000094"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "multiplicity": "1",
+              "aggregation": "composite"
+            }
+          ]
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAASS00000215",
+          "name": "material",
+          "visibility": "public",
+          "memberEnds": [
+            "AAAAAEND00000216",
+            "AAAAAEND00000217"
+          ],
+          "ownedEnds": [
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000218",
+              "name": "",
+              "reference": {
+                "$ref": "AAAAACLA00000049"
+              },
+              "visibility": "public",
+              "navigable": false,
+              "aggregation": "none"
+            },
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000219",
+              "name": "material",
+              "reference": {
+                "$ref": "AAAAACLA00000094"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "aggregation": "none"
+            }
+          ]
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAASS00000220",
+          "name": "material",
+          "visibility": "public",
+          "memberEnds": [
+            "AAAAAEND00000221",
+            "AAAAAEND00000222"
+          ],
+          "ownedEnds": [
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000223",
+              "name": "",
+              "reference": {
+                "$ref": "AAAAACLA00000082"
+              },
+              "visibility": "public",
+              "navigable": false,
+              "aggregation": "none"
+            },
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000224",
+              "name": "material",
+              "reference": {
+                "$ref": "AAAAACLA00000094"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "aggregation": "none"
+            }
+          ]
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAASS00000225",
+          "name": "stores",
+          "visibility": "public",
+          "memberEnds": [
+            "AAAAAEND00000226",
+            "AAAAAEND00000227"
+          ],
+          "ownedEnds": [
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000228",
+              "name": "",
+              "reference": {
+                "$ref": "AAAAACLA00000094"
+              },
+              "visibility": "public",
+              "navigable": false,
+              "aggregation": "none"
+            },
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000229",
+              "name": "stores",
+              "reference": {
+                "$ref": "AAAAACLA00000028"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "aggregation": "none"
+            }
+          ]
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAASS00000230",
+          "name": "position",
+          "visibility": "public",
+          "memberEnds": [
+            "AAAAAEND00000231",
+            "AAAAAEND00000232"
+          ],
+          "ownedEnds": [
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000233",
+              "name": "",
+              "reference": {
+                "$ref": "AAAAACLA00000087"
+              },
+              "visibility": "public",
+              "navigable": false,
+              "aggregation": "none"
+            },
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000234",
+              "name": "position",
+              "reference": {
+                "$ref": "AAAAACLA00000004"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "aggregation": "none"
+            }
+          ]
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAASS00000235",
+          "name": "colour",
+          "visibility": "public",
+          "memberEnds": [
+            "AAAAAEND00000236",
+            "AAAAAEND00000237"
+          ],
+          "ownedEnds": [
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000238",
+              "name": "",
+              "reference": {
+                "$ref": "AAAAACLA00000087"
+              },
+              "visibility": "public",
+              "navigable": false,
+              "aggregation": "none"
+            },
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000239",
+              "name": "colour",
+              "reference": {
+                "$ref": "AAAAACLA00000028"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "aggregation": "none"
+            }
+          ]
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAASS00000240",
+          "name": "origin and direction",
+          "visibility": "public",
+          "memberEnds": [
+            "AAAAAEND00000241",
+            "AAAAAEND00000242"
+          ],
+          "ownedEnds": [
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000243",
+              "name": "",
+              "reference": {
+                "$ref": "AAAAACLA00000039"
+              },
+              "visibility": "public",
+              "navigable": false,
+              "aggregation": "none"
+            },
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000244",
+              "name": "origin and direction",
+              "reference": {
+                "$ref": "AAAAACLA00000004"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "aggregation": "none"
+            }
+          ]
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAASS00000245",
+          "name": "center",
+          "visibility": "public",
+          "memberEnds": [
+            "AAAAAEND00000246",
+            "AAAAAEND00000247"
+          ],
+          "ownedEnds": [
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000248",
+              "name": "",
+              "reference": {
+                "$ref": "AAAAACLA00000058"
+              },
+              "visibility": "public",
+              "navigable": false,
+              "aggregation": "none"
+            },
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000249",
+              "name": "center",
+              "reference": {
+                "$ref": "AAAAACLA00000004"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "aggregation": "none"
+            }
+          ]
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAASS00000250",
+          "name": "point and normal",
+          "visibility": "public",
+          "memberEnds": [
+            "AAAAAEND00000251",
+            "AAAAAEND00000252"
+          ],
+          "ownedEnds": [
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000253",
+              "name": "",
+              "reference": {
+                "$ref": "AAAAACLA00000071"
+              },
+              "visibility": "public",
+              "navigable": false,
+              "aggregation": "none"
+            },
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000254",
+              "name": "point and normal",
+              "reference": {
+                "$ref": "AAAAACLA00000004"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "aggregation": "none"
+            }
+          ]
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAASS00000255",
+          "name": "sun direction",
+          "visibility": "public",
+          "memberEnds": [
+            "AAAAAEND00000256",
+            "AAAAAEND00000257"
+          ],
+          "ownedEnds": [
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000258",
+              "name": "",
+              "reference": {
+                "$ref": "AAAAACLA00000123"
+              },
+              "visibility": "public",
+              "navigable": false,
+              "aggregation": "none"
+            },
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000259",
+              "name": "sun direction",
+              "reference": {
+                "$ref": "AAAAACLA00000004"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "aggregation": "none"
+            }
+          ]
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAASS00000260",
+          "name": "stores pixels",
+          "visibility": "public",
+          "memberEnds": [
+            "AAAAAEND00000261",
+            "AAAAAEND00000262"
+          ],
+          "ownedEnds": [
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000263",
+              "name": "",
+              "reference": {
+                "$ref": "AAAAACLA00000164"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "multiplicity": "1",
+              "aggregation": "composite"
+            },
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000264",
+              "name": "pixels",
+              "reference": {
+                "$ref": "AAAAACLA00000028"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "multiplicity": "0..*",
+              "aggregation": "none"
+            }
+          ]
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "AAAAADEP00000265",
+          "name": "renders",
+          "source": {
+            "$ref": "AAAAACLA00000141"
+          },
+          "target": {
+            "$ref": "AAAAACLA00000123"
+          }
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "AAAAADEP00000266",
+          "name": "per-pixel trace",
+          "source": {
+            "$ref": "AAAAACLA00000141"
+          },
+          "target": {
+            "$ref": "AAAAACLA00000136"
+          }
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "AAAAADEP00000267",
+          "name": "nearest hit",
+          "source": {
+            "$ref": "AAAAACLA00000136"
+          },
+          "target": {
+            "$ref": "AAAAACLA00000123"
+          }
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "AAAAADEP00000268",
+          "name": "shades hit",
+          "source": {
+            "$ref": "AAAAACLA00000136"
+          },
+          "target": {
+            "$ref": "AAAAACLA00000094"
+          }
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "AAAAADEP00000269",
+          "name": "shade overload",
+          "source": {
+            "$ref": "AAAAACLA00000094"
+          },
+          "target": {
+            "$ref": "AAAAACLA00000082"
+          }
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "AAAAADEP00000270",
+          "name": "shade overload",
+          "source": {
+            "$ref": "AAAAACLA00000094"
+          },
+          "target": {
+            "$ref": "AAAAACLA00000087"
+          }
+        },
+        {
+          "_type": "UMLDependency",
+          "_id": "AAAAADEP00000271",
+          "name": "saves",
+          "source": {
+            "$ref": "AAAAACLA00000185"
+          },
+          "target": {
+            "$ref": "AAAAACLA00000164"
+          }
+        },
+        {
+          "_type": "UMLClassDiagram",
+          "_id": "AAAAADIA00000001",
+          "name": "Raytracer domain model",
+          "ownedViews": [],
+          "visible": true
+        },
+        {
+          "_type": "UMLGeneralization",
+          "_id": "AAAAAGEN00000327",
+          "name": "",
+          "source": {
+            "$ref": "AAAAACLA00000306"
+          },
+          "target": {
+            "$ref": "AAAAACLA00000054"
+          }
+        },
+        {
+          "_type": "UMLGeneralization",
+          "_id": "AAAAAGEN00000328",
+          "name": "",
+          "source": {
+            "$ref": "AAAAACLA00000319"
+          },
+          "target": {
+            "$ref": "AAAAACLA00000185"
+          }
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAASS00000329",
+          "name": "Triangle shares Material",
+          "visibility": "public",
+          "memberEnds": [
+            "AAAAAEND00000330",
+            "AAAAAEND00000331"
+          ],
+          "ownedEnds": [
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000330",
+              "name": "triangle",
+              "reference": {
+                "$ref": "AAAAACLA00000306"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "multiplicity": "1",
+              "aggregation": "none"
+            },
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000331",
+              "name": "material",
+              "reference": {
+                "$ref": "AAAAACLA00000094"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "multiplicity": "1",
+              "aggregation": "composite"
+            }
+          ]
+        },
+        {
+          "_type": "UMLAssociation",
+          "_id": "AAAAAASS00000332",
+          "name": "Triangle vertices",
+          "visibility": "public",
+          "memberEnds": [
+            "AAAAAEND00000333",
+            "AAAAAEND00000334"
+          ],
+          "ownedEnds": [
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000333",
+              "name": "triangle",
+              "reference": {
+                "$ref": "AAAAACLA00000306"
+              },
+              "visibility": "public",
+              "navigable": false,
+              "aggregation": "none"
+            },
+            {
+              "_type": "UMLAssociationEnd",
+              "_id": "AAAAAEND00000334",
+              "name": "vertices",
+              "reference": {
+                "$ref": "AAAAACLA00000004"
+              },
+              "visibility": "public",
+              "navigable": true,
+              "multiplicity": "3",
+              "aggregation": "none"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_version": "16.0.0",
+  "_id": "AAAAAPro00000001"
+}
